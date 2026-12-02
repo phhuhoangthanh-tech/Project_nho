@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121c16'/%3E%3Cpath d='M32 8 39 24 56 32 39 40 32 56 25 40 8 32 25 24Z' fill='%23c7ab6b'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23394d3e'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -31,7 +31,7 @@
       --faint: #6f746a;
       --danger: #d59191;
       --success: #a8cda9;
-      --display: 'Cinzel', Georgia, serif;
+      --display: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
       --serif: 'EB Garamond', Georgia, serif;
       --body: 'Source Sans 3', system-ui, sans-serif;
       --mono: 'JetBrains Mono', Consolas, monospace;
@@ -501,8 +501,8 @@
     .window-dots i:first-child { background: #8c5d59; }
     .window-dots i:nth-child(2) { background: #9a8450; }
     .window-dots i:nth-child(3) { background: #5f8163; }
-    .code-lines { padding: 12px 0; }
-    .code-line { position: relative; width: 100%; min-height: 36px; display: grid; grid-template-columns: 39px minmax(0, 1fr); align-items: center; padding: 4px 28px 4px 0; border: 0; border-left: 2px solid transparent; background: transparent; text-align: left; color: #b7c8b7; font-family: var(--mono); font-size: 0.76rem; line-height: 1.6; transition: 120ms ease; }
+    .code-lines { padding: 12px 0; overflow-x: auto; }
+    .code-line { position: relative; width: 100%; min-height: 36px; display: grid; grid-template-columns: 39px minmax(0, 1fr); align-items: center; padding: 4px 28px 4px 0; border: 0; border-left: 2px solid transparent; background: transparent; text-align: left; color: #b7c8b7; font-family: var(--mono); font-size: 0.78rem; line-height: 1.6; transition: 120ms ease; }
     .code-line::after { content: ''; position: absolute; right: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--line-accent); box-shadow: 0 0 12px var(--line-accent); opacity: 0; transform: scale(0.4); transition: 120ms ease; }
     .code-line:hover, .code-line.active { border-left-color: var(--line-accent); background: color-mix(in srgb, var(--line-accent) 13%, transparent); color: #f4eedf; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line-accent) 22%, transparent); }
     .code-line:hover::after, .code-line.active::after { opacity: 1; transform: scale(1); }
@@ -520,12 +520,16 @@
     .token-comment { color: #6f7f72; font-style: italic; }
     .token-atrule { color: #df96c2; font-weight: 600; }
     .preview-frame { display: block; width: 100%; height: 286px; border: 0; background: #0d1711; }
-    .line-explanation { min-height: 88px; display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; border-top: 1px solid var(--line); background: #111c15; color: var(--muted); font-size: 0.83rem; line-height: 1.6; }
-    .line-explanation .icon { width: 17px; height: 17px; margin-top: 2px; color: var(--gold); }
+    .line-explanation { min-height: 98px; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-top: 1px solid var(--line); background: #111c15; color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+    .line-explanation-main { display: flex; align-items: flex-start; gap: 10px; }
+    .line-explanation-main .icon { width: 17px; height: 17px; margin-top: 2px; color: var(--gold); flex: 0 0 auto; }
     .line-explanation strong { color: var(--gold-light); }
-    .inspector-help { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 14px 0 0; color: var(--faint); font-size: 0.77rem; }
+    .line-diff-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: rgba(199, 171, 107, 0.1); border: 1px solid rgba(199, 171, 107, 0.28); color: var(--gold-light); font-size: 0.78rem; width: fit-content; }
+    .inspector-help { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 0; color: var(--faint); font-size: 0.8rem; }
+    .inspector-help-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .inspector-help span { display: inline-flex; align-items: center; gap: 7px; }
     .inspector-help .icon { width: 15px; height: 15px; }
+    .autoplay-btn.playing { border-color: var(--gold); color: var(--gold-light); background: rgba(199, 171, 107, 0.14); }
 
     .task-card { margin-top: 18px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #0f1913; }
     .task-card.completed { border-color: rgba(168, 205, 169, 0.36); }
@@ -534,17 +538,22 @@
     .task-heading p { margin: 0; color: var(--muted); font-size: 0.95rem; }
     .task-xp { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--gold-light); font-size: 0.76rem; font-weight: 700; }
     .task-xp .icon { width: 14px; height: 14px; }
+    .task-theory-box { margin: 14px 0; padding: 13px 16px; border: 1px solid var(--line); border-left: 3px solid var(--moss); border-radius: 8px; background: rgba(110, 148, 118, 0.08); font-size: 0.9rem; color: #d1dacb; line-height: 1.65; }
+    .task-theory-box strong { color: var(--gold-light); }
+    .task-theory-box code { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; background: #0d1711; color: var(--gold-light); font-size: 0.84em; }
     .requirements { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 18px; padding: 0; list-style: none; }
-    .requirements li { padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; background: rgba(255, 255, 255, 0.025); color: #b9b29f; font-size: 0.75rem; }
+    .requirements li { padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; background: rgba(255, 255, 255, 0.025); color: #b9b29f; font-size: 0.78rem; }
     .editor-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-    .editor-body { display: grid; grid-template-columns: 37px minmax(0, 1fr); height: 285px; }
-    .editor-gutter { padding: 13px 0; overflow: hidden; border-right: 1px solid var(--line); color: #4f5d50; font-family: var(--mono); font-size: 0.73rem; line-height: 1.7; text-align: center; user-select: none; white-space: pre; }
-    .code-input { width: 100%; height: 100%; resize: none; padding: 13px 12px; border: 0; outline: 0; background: transparent; color: #c1d0bf; caret-color: var(--gold-light); font-family: var(--mono); font-size: 0.75rem; line-height: 1.7; tab-size: 2; white-space: pre; overflow: auto; }
+    .editor-body { position: relative; display: grid; grid-template-columns: 37px minmax(0, 1fr); height: 285px; }
+    .editor-line-highlight { position: absolute; left: 37px; right: 0; height: 21px; background: rgba(199, 171, 107, 0.13); border-left: 2px solid var(--gold); pointer-events: none; opacity: 0; transition: top 90ms ease, opacity 120ms ease; }
+    .editor-gutter { padding: 13px 0; overflow: hidden; border-right: 1px solid var(--line); color: #4f5d50; font-family: var(--mono); font-size: 0.75rem; line-height: 1.7; text-align: center; user-select: none; white-space: pre; }
+    .code-input { position: relative; z-index: 1; width: 100%; height: 100%; resize: none; padding: 13px 12px; border: 0; outline: 0; background: transparent; color: #c1d0bf; caret-color: var(--gold-light); font-family: var(--mono); font-size: 0.78rem; line-height: 1.7; tab-size: 2; white-space: pre; overflow: auto; }
     .code-input:focus { background: rgba(199, 171, 107, 0.025); }
     .task-preview .preview-frame { height: 285px; }
-    .editor-line-info { min-height: 42px; padding: 9px 12px; border-top: 1px solid var(--line); color: var(--faint); font-size: 0.74rem; line-height: 1.45; }
-    .task-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
-    .task-actions-left { display: flex; gap: 8px; }
+    .editor-line-info { min-height: 54px; padding: 10px 12px; border-top: 1px solid var(--line); background: #111c15; color: #b9b29f; font-size: 0.8rem; line-height: 1.5; }
+    .editor-line-info strong { color: var(--gold-light); }
+    .task-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+    .task-actions-left { display: flex; flex-wrap: wrap; gap: 8px; }
     .task-status { display: inline-flex; align-items: center; gap: 5px; color: var(--faint); font-size: 0.72rem; }
     .task-status.done { color: var(--success); }
     .task-status .icon { width: 14px; height: 14px; }
@@ -748,6 +757,8 @@
       <symbol id="i-patronus" viewBox="0 0 24 24"><path d="M5 20v-7l3-3V4l3 2 2-4 2 4 3-2v6l3 3v7M8 20v-5M16 20v-5M9 11l3 2 3-2"/></symbol>
       <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7M12 6v6M9 9h6"/></symbol>
       <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></symbol>
     </defs>
   </svg>
 
@@ -847,6 +858,14 @@
     const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
     const normalizeCss = (value) => String(value).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, '').toLowerCase().replace(/(^|[^\w])\.(\d+)/g, '$10.$2');
     const hasDeclaration = (css, property, value) => normalizeCss(css).includes(`${property}:${String(value).replace(/\s+/g, '').toLowerCase()}`);
+    const hasRuleDeclaration = (css, selector, property, value) => {
+      const normalized = normalizeCss(css);
+      const sel = selector.replace(/\s+/g, '').toLowerCase();
+      const escapedSel = sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const ruleMatch = normalized.match(new RegExp(`${escapedSel}\\{([^}]*)\\}`));
+      if (!ruleMatch) return false;
+      return ruleMatch[1].includes(`${property}:${String(value).replace(/\s+/g, '').toLowerCase()}`);
+    };
 
     const defaultState = () => ({ unlocked: 1, xp: 0, tasks: {}, drafts: {}, inspected: [], currentChapter: 1, focus: false, musicSource: 'local' });
     let state = defaultState();
@@ -887,29 +906,30 @@
         recap: ['Mỗi ruleset gồm <strong>selector</strong> và khối khai báo; mỗi khai báo là <strong>property: value;</strong>.', 'Ưu tiên <code>&lt;link rel="stylesheet"&gt;</code> cho dự án lớn; <code>&lt;style&gt;</code> hợp CSS nội bộ, còn <code>style=""</code> chỉ nên dùng có chủ đích.', 'CSS giải quyết xung đột theo nguồn, độ quan trọng, độ cụ thể và thứ tự xuất hiện; quy tắc sau có thể thắng khi cùng độ ưu tiên.', 'Biết thêm <code>rgb()</code>, <code>hsl()</code>, <code>rem</code>, <code>%</code> và <code>inherit</code> giúp lựa chọn màu, đơn vị và kế thừa linh hoạt hơn.'],
         pitfall: 'Thiếu dấu <code>;</code> có thể làm trình duyệt bỏ qua khai báo; tên class trong HTML và CSS phải viết giống nhau, kể cả chữ hoa/chữ thường.',
         theory: [
-          { title: 'Giải phẫu một câu thần chú', html: '<p>Một <strong>ruleset CSS</strong> gồm bộ chọn và khối khai báo. Bộ chọn chọn phần tử HTML; mỗi khai báo gồm <strong>property: value;</strong>. Dấu chấm phẩy ngăn cách các khai báo, còn cặp ngoặc nhọn bao quanh khối.</p><p>Ví dụ <code>.lumos-card { color: #ead9ad; }</code> chọn mọi phần tử có class <code>lumos-card</code>, sau đó đổi màu chữ của chúng.</p>' },
-          { title: 'Ba cách đưa CSS vào HTML', html: '<p>Dùng thẻ <code>&lt;link&gt;</code> để nạp tệp CSS bên ngoài, thẻ <code>&lt;style&gt;</code> cho CSS nằm trong trang, và thuộc tính <code>style</code> cho một quy tắc chỉ áp dụng ngay trên một thẻ. Trong dự án thật, tệp CSS bên ngoài thường dễ bảo trì nhất.</p>' },
-          { title: 'Màu sắc, đơn vị và tính kế thừa', html: '<p>Màu HEX gồm 6 chữ số sau dấu <code>#</code>. Đơn vị <code>px</code> là pixel cố định; <code>rem</code> dựa trên cỡ chữ gốc; <code>%</code> dựa trên không gian chứa. Các thuộc tính như <code>color</code> và <code>font-family</code> thường được phần tử con kế thừa.</p>' }
+          { title: '1. Giải phẫu một câu thần chú CSS (Ruleset)', html: '<p>Một <strong>ruleset CSS</strong> gồm hai phần: <strong>Bộ chọn (Selector)</strong> đứng trước dấu <code>{</code> để chỉ định thẻ HTML mục tiêu, và <strong>Khối khai báo (Declaration Block)</strong> nằm trong cặp <code>{ ... }</code>.</p><p>Bên trong khối là các khai báo dạng <code>property: value;</code>. Ví dụ <code>.lumos-card { color: #ead9ad; background-color: #17241c; }</code> sẽ tìm mọi phần tử có <code>class="lumos-card"</code> rồi đổi màu chữ và màu nền cùng lúc.</p>' },
+          { title: '2. Ba cách đưa CSS vào HTML & Thứ tự ưu tiên', html: '<p>• <strong>External CSS</strong> (<code>&lt;link rel="stylesheet" href="style.css"&gt;</code>): Đặt trong <code>&lt;head&gt;</code>, tách biệt hoàn toàn mã trình bày khỏi nội dung HTML, tận dụng bộ nhớ đệm trình duyệt.<br>• <strong>Internal CSS</strong> (<code>&lt;style&gt;...&lt;/style&gt;</code>): Phù hợp trang đơn hoặc thử nghiệm nhanh.<br>• <strong>Inline CSS</strong> (<code>style="color: gold;"</code>): Viết trực tiếp trên thẻ, độ ưu tiên cao nhất nhưng rất khó bảo trì khi dự án lớn.</p>' },
+          { title: '3. Hệ màu sắc, Đơn vị đo & Tính kế thừa', html: '<p>Màu có thể viết bằng <strong>HEX</strong> (<code>#ead9ad</code>), <strong>RGB/RGBA</strong> (<code>rgba(234, 217, 173, 0.8)</code>) hoặc <strong>HSL</strong>. Đơn vị <code>px</code> cố định theo điểm ảnh, <code>rem</code> tỉ lệ theo cỡ chữ gốc <code>&lt;html&gt;</code> (mặc định <code>16px</code>), còn <code>%</code> tính theo phần tử cha. Các thuộc tính chữ như <code>color</code>, <code>font-family</code> tự động truyền xuống thẻ con (kế thừa), còn <code>border</code>, <code>padding</code> thì không.</p>' }
         ],
-        tags: [{ tag: '<style>', effect: 'Chứa CSS nội bộ trong tài liệu HTML.' }, { tag: '<link>', effect: 'Liên kết một tệp CSS bên ngoài, thường đặt trong head.' }, { tag: '<div>', effect: 'Tạo một khối vùng chứa; class gắn trên div giúp CSS chọn đúng vùng đó.' }],
-        properties: [{ name: 'color', effect: 'Đổi màu chữ, ví dụ #ead9ad.' }, { name: 'background-color', effect: 'Tô màu nền cho phần tử.' }, { name: 'border', effect: 'Tạo viền theo cú pháp width style color.' }, { name: 'border-radius', effect: 'Bo các góc của khung.' }, { name: 'font-family', effect: 'Chọn họ chữ cho văn bản.' }],
+        tags: [{ tag: '<style>', effect: 'Chứa mã CSS nội bộ ngay trong tài liệu HTML (thường đặt trong <head>).' }, { tag: '<link>', effect: 'Liên kết tệp .css bên ngoài vào trang qua thuộc tính rel="stylesheet" và href.' }, { tag: '<div>', effect: 'Thẻ khối dùng để gom nhóm phần tử; gắn class="lumos-card" để CSS định vị.' }, { tag: '<strong> / <small>', effect: 'Thẻ nhấn mạnh tiêu đề và chú thích nhỏ; kế thừa color từ thẻ cha .lumos-card.' }],
+        properties: [{ name: 'color', effect: 'Đổi màu chữ của phần tử và truyền xuống thẻ con (kế thừa).' }, { name: 'background-color', effect: 'Tô màu nền phủ kín vùng content + padding.' }, { name: 'border', effect: 'Vẽ khung viền theo 3 tham số: độ dày, kiểu nét, màu sắc (vd: 2px solid #c7ab6b).' }, { name: 'padding', effect: 'Tạo khoảng đệm bên trong giữa nội dung và đường viền.' }, { name: 'border-radius', effect: 'Bo tròn 4 góc của hộp phần tử.' }],
         inspector: {
           filename: 'lumos.css',
-          baseCss: '.lumos-card{display:grid;gap:7px;min-width:245px;padding:22px;border:1px solid #485744;border-radius:4px;background:#111b14;text-align:center}.lumos-card strong{font-size:1.3rem}.lumos-card small{font-family:Georgia,serif}',
+          baseCss: '.lumos-card{display:grid;gap:7px;min-width:245px;padding:8px;border:1px solid #2b382c;border-radius:0;background:#0d1410;color:#6f746a;text-align:left}.lumos-card strong{font-size:1.3rem}.lumos-card small{font-family:Georgia,serif}',
           targetHtml: '<div class="lumos-card"><strong>Lumos</strong><small>Ánh sáng đầu tiên của học viên</small></div>',
           lines: [
-            { code: '.lumos-card {', desc: 'Bộ chọn class chọn tất cả phần tử có class lumos-card.', apply: '' },
-            { code: '  color: #ead9ad;', desc: 'Đổi màu chữ thành vàng kem, làm tiêu đề Lumos sáng lên.', apply: '.lumos-card{color:#ead9ad;}' },
-            { code: '  background-color: #17241c;', desc: 'Tô nền xanh rêu đậm, tạo chiều sâu cho thẻ phép.', apply: '.lumos-card{background-color:#17241c;}' },
-            { code: '  border: 2px solid #c7ab6b;', desc: 'Thêm khung viền dày 2 pixel, nét liền, màu đồng thau.', apply: '.lumos-card{border:2px solid #c7ab6b;}' },
-            { code: '  padding: 18px 24px;', desc: 'Tạo khoảng đệm 18px trên dưới và 24px hai bên bên trong viền.', apply: '.lumos-card{padding:18px 24px;}' },
-            { code: '  border-radius: 12px;', desc: 'Bo bốn góc 12 pixel để thẻ mềm mại hơn.', apply: '.lumos-card{border-radius:12px;}' },
-            { code: '  text-align: center;', desc: 'Căn tiêu đề và mô tả vào giữa thẻ.', apply: '.lumos-card{text-align:center;}' },
-            { code: '}', desc: 'Đóng khối khai báo. Khi thiếu dấu này, trình duyệt có thể bỏ qua quy tắc.', apply: '' }
+            { code: '.lumos-card {', desc: 'Bộ chọn class chọn tất cả phần tử có class="lumos-card" trong HTML.', diff: 'Mục tiêu: Chọn khối .lumos-card', apply: '' },
+            { code: '  color: #ead9ad;', desc: 'Đổi màu chữ từ xám mờ sang vàng kem (#ead9ad) và tự động kế thừa xuống <strong> và <small>.', diff: 'Chữ & tiêu đề sáng lên màu vàng kem', apply: '.lumos-card{color:#ead9ad;}' },
+            { code: '  background-color: #17241c;', desc: 'Tô nền xanh rêu đậm (#17241c), tách biệt khối thẻ khỏi nền tối phía sau.', diff: 'Nền thẻ chuyển sang xanh rêu đậm', apply: '.lumos-card{background-color:#17241c;}' },
+            { code: '  border: 2px solid #c7ab6b;', desc: 'Thay viền mờ 1px bằng khung đồng thau dày 2px nét liền.', diff: 'Viền đồng thau 2px hiện rõ quanh thẻ', apply: '.lumos-card{border:2px solid #c7ab6b;}' },
+            { code: '  padding: 18px 24px;', desc: 'Mở rộng khoảng đệm từ 8px thành 18px trên/dưới và 24px trái/phải giúp chữ thoáng hơn.', diff: 'Khoảng đệm bên trong giãn rộng thoáng mắt', apply: '.lumos-card{padding:18px 24px;}' },
+            { code: '  border-radius: 12px;', desc: 'Bo 4 góc vuông sắc cạnh thành góc bo mềm 12px.', diff: '4 góc thẻ được bo tròn 12px', apply: '.lumos-card{border-radius:12px;}' },
+            { code: '  text-align: center;', desc: 'Chuyển căn lề chữ từ trái (left) sang giữa (center).', diff: 'Toàn bộ chữ được căn giữa thẻ', apply: '.lumos-card{text-align:center;}' },
+            { code: '}', desc: 'Đóng khối khai báo. Nếu thiếu dấu } này, các quy tắc viết phía dưới có thể bị lỗi.', diff: 'Hoàn tất ruleset .lumos-card', apply: '' }
           ]
         },
         exercise: {
           title: 'Bài tập 1 · Thắp sáng cây đũa', brief: 'Hoàn thành màu chữ và màu nền của .lumos-wand để ánh sáng xuất hiện.', requirements: ['.lumos-wand', 'color: #ead9ad', 'background-color: #17241c'],
+          theoryNote: 'Trong HTML có thẻ <code>&lt;div class="lumos-wand"&gt;Lumos&lt;/div&gt;</code>. Dùng bộ chọn <code>.lumos-wand</code> kết hợp <code>color</code> (màu chữ) và <code>background-color</code> (màu nền), kết thúc mỗi dòng bằng dấu <code>;</code>.',
           starter: '.lumos-wand {\n  color: ____;\n  background-color: #17241c;\n}',
           hint: 'Thay ____ bằng mã màu #ead9ad. Giữ nguyên dấu chấm phẩy sau mỗi khai báo.',
           baseCss: '.lumos-wand{display:grid;place-items:center;width:220px;height:130px;border:1px solid #485744;border-radius:8px;font-family:Georgia,serif;font-size:1.4rem}',
@@ -918,8 +938,9 @@
         },
         project: {
           title: 'Dự án 1 · Lời chào từ Hogwarts', brief: 'Tạo một tấm bảng chào hoàn chỉnh với viền đồng, chữ vàng kem, nền rêu và góc bo.', requirements: ['.welcome-sign', 'border: 2px solid #c7ab6b', 'border-radius: 12px', 'text-align: center'],
+          theoryNote: 'Thẻ <code>&lt;strong&gt;</code> và <code>&lt;span&gt;</code> nằm bên trong <code>.welcome-sign</code> nên khi bạn đặt <code>color: #ead9ad;</code> và <code>text-align: center;</code> ở cha, cả hai thẻ con sẽ tự động kế thừa.',
           starter: '/* Thêm màu chữ, viền, bo góc và căn giữa */\n.welcome-sign {\n  background-color: #17241c;\n  padding: 20px;\n}',
-          hint: 'Bổ sung color, border, border-radius và text-align vào trong .welcome-sign.',
+          hint: 'Bổ sung color: #ead9ad; border: 2px solid #c7ab6b; border-radius: 12px; và text-align: center; vào trong .welcome-sign.',
           baseCss: '.welcome-sign{width:290px;font-family:Georgia,serif}.welcome-sign strong{display:block;font-size:1.5rem}.welcome-sign span{display:block;margin-top:6px}',
           previewHtml: '<div class="welcome-sign"><strong>Chào mừng đến Hogwarts</strong><span>Nơi những dòng code thức tỉnh</span></div>', xp: 80,
           validator: (css) => normalizeCss(css).includes('.welcome-sign{') && hasDeclaration(css, 'color', '#ead9ad') && hasDeclaration(css, 'border', '2px solid #c7ab6b') && hasDeclaration(css, 'border-radius', '12px') && hasDeclaration(css, 'text-align', 'center')
@@ -938,29 +959,30 @@
         recap: ['Gộp nhiều bộ chọn bằng dấu phẩy; dùng <code>:is()</code>, <code>:where()</code> và <code>:not()</code> để viết bộ chọn gọn mà vẫn rõ mục tiêu.', 'Độ cụ thể có thể ước lượng theo <strong>(ID, class, thẻ)</strong>; <code>:where()</code> có độ cụ thể 0, còn <code>!important</code> chỉ nên là phương sách cuối.', 'Combinator <code>A B</code>, <code>A &gt; B</code>, <code>A + B</code>, <code>A ~ B</code> lần lượt diễn tả con cháu, con trực tiếp, liền kề và cùng cha.', '<code>:hover</code> không đủ cho truy cập: hãy luôn có <code>:focus-visible</code>, <code>:active</code> và trạng thái disabled rõ ràng.'],
         pitfall: 'Dùng ID để định dạng khiến mã khó tái sử dụng; bỏ trạng thái focus khiến người dùng bàn phím không biết đang đứng ở đâu.',
         theory: [
-          { title: 'Chọn đúng mục tiêu', html: '<p>Bộ chọn thẻ như <code>button</code> chọn mọi nút. Class như <code>.house-crest</code> có thể dùng lại nhiều lần. ID như <code>#main-title</code> chỉ nên dùng cho một phần tử duy nhất. Dấu <code>*</code> chọn mọi phần tử.</p>' },
-          { title: 'Quan hệ giữa các phần tử', html: '<p><code>.hall p</code> chọn mọi đoạn văn nằm sâu trong hall. <code>.hall &gt; p</code> chỉ chọn con trực tiếp. <code>h2 + p</code> chọn đoạn ngay sau h2, còn <code>h2 ~ p</code> chọn mọi đoạn cùng cha đứng sau h2.</p>' },
-          { title: 'Pseudo-class và độ ưu tiên', html: '<p><code>:hover</code> kích hoạt khi con trỏ ở trên phần tử; <code>:focus-visible</code> giúp người dùng bàn phím nhìn thấy tiêu điểm. Khi quy tắc xung đột, inline thắng ID, ID thắng class và pseudo-class, class thắng bộ chọn thẻ.</p>' }
+          { title: '1. Bộ chọn cơ bản: Thẻ, Class, ID & Universal', html: '<p>• <strong>Type Selector</strong> (<code>button</code>, <code>p</code>): Chọn tất cả thẻ cùng tên.<br>• <strong>Class Selector</strong> (<code>.house-crest</code>): Có thể gắn trên nhiều thẻ khác nhau và tái sử dụng nhiều lần.<br>• <strong>ID Selector</strong> (<code>#main-title</code>): Duy nhất một phần tử trên trang; độ ưu tiên rất cao nên tránh lạm dụng để tạo kiểu.<br>• <strong>Universal</strong> (<code>*</code>): Chọn toàn bộ phần tử, thường dùng để đặt <code>box-sizing: border-box</code>.</p>' },
+          { title: '2. Combinators — Quan hệ cây phả hệ DOM', html: '<p>• <code>.hall p</code> (Con cháu): Chọn mọi <code>&lt;p&gt;</code> nằm bên trong <code>.hall</code> ở bất kỳ độ sâu nào.<br>• <code>.hall &gt; p</code> (Con trực tiếp): Chỉ chọn <code>&lt;p&gt;</code> là con cấp 1 của <code>.hall</code>.<br>• <code>h2 + p</code> (Liền kề): Chỉ chọn <code>&lt;p&gt;</code> đứng ngay sát sau <code>&lt;h2&gt;</code>.<br>• <code>h2 ~ p</code> (Huynh đệ): Chọn mọi <code>&lt;p&gt;</code> cùng cha đứng phía sau <code>&lt;h2&gt;</code>.</p>' },
+          { title: '3. Pseudo-class (:hover, :focus-visible) & Độ ưu tiên Specificity', html: '<p><code>:hover</code> kích hoạt khi con trỏ chuột đi qua phần tử; <code>:focus-visible</code> tạo khung nhận diện rõ ràng cho người điều hướng bằng phím <code>Tab</code>. Khi hai quy tắc xung đột, trình duyệt so sánh bộ 3 trọng số <strong>(ID, Class/Pseudo-class, Thẻ)</strong>: ví dụ <code>#id</code> (1,0,0) luôn thắng <code>.class</code> (0,1,0).</p>' }
         ],
-        tags: [{ tag: '<button>', effect: 'Tạo nút có thể nhận tương tác chuột và bàn phím.' }, { tag: '<section>', effect: 'Nhóm nội dung có cùng chủ đề; thuộc tính class giúp định vị nhóm.' }, { tag: '<span>', effect: 'Nhóm một đoạn nội dung ngắn trong dòng.' }],
-        properties: [{ name: ':hover', effect: 'Áp dụng phong cách khi con trỏ nằm trên phần tử.' }, { name: ':focus-visible', effect: 'Hiển thị trạng thái tiêu điểm cho thao tác bàn phím.' }, { name: 'transition', effect: 'Tạo chuyển tiếp mượt giữa hai trạng thái.' }, { name: 'transform', effect: 'Phóng to, xoay hoặc dịch chuyển phần tử.' }],
+        tags: [{ tag: '<button>', effect: 'Thẻ nút bấm tương tác chuẩn, hỗ trợ sẵn click chuột và phím Tab/Enter.' }, { tag: '<section>', effect: 'Phân chia các vùng nội dung theo chủ đề; gắn class để nhóm quy tắc CSS.' }, { tag: '<span>', effect: 'Thẻ nội tuyến (inline) bao bọc một cụm chữ hoặc biểu tượng nhỏ trong dòng.' }],
+        properties: [{ name: ':hover', effect: 'Pseudo-class kích hoạt khi con trỏ chuột nằm trên phần tử.' }, { name: ':focus-visible', effect: 'Hiển thị viền tiêu điểm rõ ràng khi điều hướng bằng bàn phím.' }, { name: 'transition', effect: 'Làm mượt quá trình chuyển đổi giữa hai trạng thái (ví dụ 0.3s ease).' }, { name: 'transform', effect: 'Phóng to (scale), xoay (rotate) hoặc dịch chuyển (translateY) mà không làm xô lệch bố cục.' }, { name: 'outline', effect: 'Vẽ viền bên ngoài hộp mà không chiếm thêm diện tích, rất lý tưởng cho :focus-visible.' }],
         inspector: {
           filename: 'sorting-hat.css',
-          baseCss: '.house-crest{display:grid;place-items:center;min-width:245px;padding:22px;border:2px solid #4d5141;border-radius:12px;background:#151c16;transition:transform .3s ease,background-color .3s ease,border-color .3s ease}.house-crest strong{margin-top:8px;font-family:Georgia,serif;font-size:1.3rem}',
+          baseCss: '.house-crest{display:grid;place-items:center;min-width:245px;padding:22px;border:1px solid #323c33;border-radius:12px;background:#121914;transition:none}.house-crest strong{margin-top:8px;font-family:Georgia,serif;font-size:1.3rem}',
           targetHtml: '<div class="house-crest is-preview-active"><span>H</span><strong>Hufflepuff</strong><small>Trạng thái hover đang được mô phỏng</small></div>',
           lines: [
-            { code: '.house-crest {', desc: 'Chọn mọi phần tử mang class house-crest.', apply: '' },
-            { code: '  border: 2px solid #4d5141;', desc: 'Đặt viền ban đầu trước khi người dùng tương tác.', apply: '.house-crest{border:2px solid #4d5141;}' },
-            { code: '  transition: all 0.3s ease;', desc: 'Cho phép các thay đổi diễn ra mượt trong 0,3 giây.', apply: '.house-crest{transition:all .3s ease;}' },
+            { code: '.house-crest {', desc: 'Chọn mọi phần tử mang class="house-crest" ở trạng thái bình thường.', diff: 'Mục tiêu: Khối .house-crest', apply: '' },
+            { code: '  border: 2px solid #6b7258;', desc: 'Tăng độ dày viền từ 1px lên 2px màu xanh rêu xám rõ nét hơn.', diff: 'Viền dày 2px hiện rõ hơn', apply: '.house-crest{border:2px solid #6b7258;}' },
+            { code: '  transition: all 0.3s ease;', desc: 'Đăng ký chuyển tiếp mượt 0,3 giây cho mọi thay đổi trạng thái sau này.', diff: 'Bật chuyển động mượt 0.3s', apply: '.house-crest{transition:all .3s ease;}' },
             { code: '}', desc: 'Kết thúc quy tắc trạng thái bình thường.', apply: '' },
-            { code: '.house-crest:hover {', desc: 'Chỉ kích hoạt khi con trỏ chuột ở trên huy hiệu.', apply: '' },
-            { code: '  transform: scale(1.08);', desc: 'Phóng to huy hiệu lên 8% để tạo phản hồi trực quan.', apply: '.house-crest.is-preview-active{transform:scale(1.08);}' },
-            { code: '  border-color: #ead9ad;', desc: 'Đổi màu viền sang vàng kem, làm nổi bật trạng thái hover.', apply: '.house-crest.is-preview-active{border-color:#ead9ad;background-color:#273526;}' },
+            { code: '.house-crest:hover {', desc: 'Chỉ kích hoạt khi con trỏ chuột rê lên huy hiệu (mô phỏng bên phải).', diff: 'Kích hoạt trạng thái :hover', apply: '' },
+            { code: '  transform: scale(1.08);', desc: 'Phóng to huy hiệu lên 8% (tỉ lệ 1.08) tạo cảm giác nổi lên.', diff: 'Huy hiệu phóng to lên 108%', apply: '.house-crest.is-preview-active{transform:scale(1.08);}' },
+            { code: '  border-color: #ead9ad;', desc: 'Đổi màu viền sang vàng kem (#ead9ad) và nền sáng nhẹ để nhấn mạnh tương tác.', diff: 'Viền sáng vàng kem + nền nổi bật', apply: '.house-crest.is-preview-active{border-color:#ead9ad;background-color:#273526;}' },
             { code: '}', desc: 'Đóng quy tắc hover.', apply: '' }
           ]
         },
         exercise: {
           title: 'Bài tập 2 · Huy hiệu phản hồi', brief: 'Khi rê chuột lên .sorting-hat, hãy phóng to nhẹ và đổi màu viền.', requirements: ['.sorting-hat:hover', 'transform: scale(1.08)', 'border-color: #ead9ad'],
+          theoryNote: 'Pseudo-class <code>:hover</code> viết liền sau tên class (không có khoảng trắng: <code>.sorting-hat:hover</code>). Kết hợp <code>transform: scale(1.08);</code> để phóng to 8% và <code>border-color</code> để đổi màu viền khi rê chuột vào vùng xem trước.',
           starter: '.sorting-hat {\n  transition: transform .25s ease;\n}\n.sorting-hat:hover {\n  /* Viết hiệu ứng tại đây */\n}',
           hint: 'Trong khối .sorting-hat:hover, thêm transform: scale(1.08); và border-color: #ead9ad;',
           baseCss: '.sorting-hat{display:grid;place-items:center;width:220px;height:145px;border:2px solid #4d5141;border-radius:12px;background:#151c16;font-family:Georgia,serif;font-size:1.4rem;transition:all .25s ease}',
@@ -969,6 +991,7 @@
         },
         project: {
           title: 'Dự án 2 · Biểu tượng bốn nhà', brief: 'Tạo huy hiệu có hiệu ứng hover và một đường viền focus rõ ràng cho người dùng bàn phím.', requirements: ['.house-banner:hover', '.house-banner:focus-visible', 'outline: 3px solid #c7ab6b'],
+          theoryNote: 'Thẻ <code>&lt;button class="house-banner"&gt;</code> có thể nhận tiêu điểm từ phím Tab. Dùng <code>.house-banner:hover</code> để tạo hiệu ứng chuột và <code>.house-banner:focus-visible</code> kèm <code>outline: 3px solid #c7ab6b;</code> cho người dùng bàn phím.',
           starter: '.house-banner {\n  padding: 16px 24px;\n  border: 1px solid #485744;\n  background: #17241c;\n}\n/* Thêm hover và focus-visible */',
           hint: 'Dùng transform: translateY(-3px) cho hover. Với :focus-visible, thêm outline: 3px solid #c7ab6b;',
           baseCss: '.house-banner{display:inline-block;width:240px;border-radius:10px;font-family:Georgia,serif;font-size:1.3rem;text-align:center;transition:transform .2s ease}.house-banner:focus{outline:none}',
@@ -989,28 +1012,29 @@
         recap: ['Với <code>content-box</code>, chiều rộng ngoài = width + padding + border; với <code>border-box</code>, padding và border nằm trong width đã đặt.', 'Shorthand 1–4 giá trị của padding/margin theo thứ tự trên, phải, dưới, trái; dùng <code>gap</code> khi container là flex hoặc grid.', '<code>width</code> đặt kích thước ưu tiên, <code>max-width</code> giới hạn trần, <code>min-width</code> giới hạn sàn; <code>margin: auto</code> căn giữa khi còn không gian ngang.', 'Margin dọc có thể gộp lại trong luồng thường; flex, grid, padding, border hoặc tạo block formatting context có thể ngăn hiện tượng này.'],
         pitfall: 'Đặt width cố định nhưng quên <code>box-sizing: border-box</code> hoặc <code>max-width: 100%</code> là cách nhanh nhất để làm thẻ tràn màn hình nhỏ.',
         theory: [
-          { title: 'Bốn lớp của Box Model', html: '<p>Từ trong ra: <strong>content</strong> chứa chữ hoặc ảnh; <strong>padding</strong> là đệm bên trong; <strong>border</strong> là viền; <strong>margin</strong> là khoảng cách bên ngoài, đẩy các hộp khác ra xa.</p>' },
-          { title: 'Kiểm soát chiều rộng', html: '<p>Với mặc định <code>content-box</code>, padding và border cộng thêm vào chiều rộng khai báo. Với <code>border-box</code>, tổng chiều rộng vẫn giữ giá trị bạn đặt. Dùng <code>max-width: 100%</code> để hộp không tràn màn hình nhỏ.</p>' },
-          { title: 'Căn giữa và margin collapsing', html: '<p><code>margin: 20px auto;</code> tạo lề trên dưới 20 pixel và căn giữa theo chiều ngang khi hộp có width. Lề dọc của hai hộp thường không cộng lại mà lấy giá trị lớn hơn, trừ khi chúng nằm trong flex hoặc grid container.</p>' }
+          { title: '1. Bốn lớp vật lý của CSS Box Model', html: '<p>Mọi phần tử trong trình duyệt là một chiếc hộp 4 lớp đồng tâm từ trong ra ngoài:<br>• <strong>Content</strong>: Vùng chứa chữ hoặc hình ảnh gốc.<br>• <strong>Padding</strong>: Khoảng đệm trong suốt bao quanh content (nhận màu nền của hộp).<br>• <strong>Border</strong>: Khung viền vật lý bao quanh padding.<br>• <strong>Margin</strong>: Khoảng lề bên ngoài, đẩy các hộp khác ra xa (luôn trong suốt).</p>' },
+          { title: '2. box-sizing: content-box so với border-box', html: '<p>Theo mặc định (<code>content-box</code>), nếu bạn đặt <code>width: 280px</code>, <code>padding: 20px</code> và <code>border: 3px</code>, kích thước thật sẽ phình thành <code>280 + 40 + 6 = 326px</code>! Khi bật <code>box-sizing: border-box</code>, trình duyệt tự co vùng content lại để tổng kích thước luôn giữ đúng <code>280px</code>. Luôn dùng <code>max-width: 100%</code> để tránh tràn màn hình điện thoại.</p>' },
+          { title: '3. Căn giữa khối & Hiện tượng Margin Collapsing', html: '<p>Lệnh <code>margin: 16px auto;</code> đặt lề trên/dưới 16px và chia đều phần trống hai bên trái/phải để căn giữa phần tử khối có <code>width</code> xác định. Lưu ý: Hai margin dọc của hai khối xếp chồng lên nhau sẽ không cộng dồn mà gộp lại lấy giá trị lớn hơn (Margin Collapsing).</p>' }
         ],
-        tags: [{ tag: '<div>', effect: 'Tạo hộp khối để thấy rõ Box Model.' }, { tag: '<span>', effect: 'Đánh dấu nội dung nhỏ bên trong hộp mà không phá vỡ bố cục.' }, { tag: '<section>', effect: 'Tạo vùng nội dung có thể đặt width, padding và margin.' }],
-        properties: [{ name: 'width / max-width', effect: 'Đặt chiều rộng và giới hạn chiều rộng.' }, { name: 'padding', effect: 'Tạo đệm bên trong viền.' }, { name: 'margin', effect: 'Tạo khoảng cách bên ngoài hộp.' }, { name: 'box-sizing', effect: 'Quyết định padding và border có nằm trong width hay không.' }],
+        tags: [{ tag: '<div>', effect: 'Thẻ khối mặc định (display: block), chiếm trọn chiều ngang nếu không đặt width.' }, { tag: '<span>', effect: 'Thẻ nội tuyến (inline), không áp dụng được width/height hoặc margin trên dưới.' }, { tag: '<section>', effect: 'Khối phân vùng ngữ nghĩa; tuân theo đầy đủ quy tắc Box Model.' }],
+        properties: [{ name: 'width / max-width', effect: 'Đặt chiều rộng mong muốn và giới hạn trần để không tràn màn hình nhỏ.' }, { name: 'padding', effect: 'Tạo khoảng đệm bên trong viền (1–4 giá trị theo chiều kim đồng hồ: trên phải dưới trái).' }, { name: 'margin', effect: 'Tạo khoảng cách bên ngoài viền; giá trị auto giúp căn giữa theo chiều ngang.' }, { name: 'box-sizing', effect: 'Đặt border-box để width/height bao gồm cả padding và border.' }],
         inspector: {
           filename: 'potion-box.css',
-          baseCss: '.potion-box{background:#132019;border:1px solid #485744;border-radius:4px;font-family:Georgia,serif;text-align:center}.potion-box strong{display:block;font-size:1.25rem}.potion-box span{display:block;margin-top:7px;color:#a59e8c}',
+          baseCss: '.potion-box{background:#132019;border:1px solid #354437;border-radius:4px;padding:4px;width:180px;font-family:Georgia,serif;text-align:center}.potion-box strong{display:block;font-size:1.25rem}.potion-box span{display:block;margin-top:7px;color:#a59e8c}',
           targetHtml: '<div class="potion-box"><strong>Vạc Bùa Chú</strong><span>Content bên trong lớp đệm</span></div>',
           lines: [
-            { code: '.potion-box {', desc: 'Chọn chiếc vạc chứa nội dung.', apply: '' },
-            { code: '  box-sizing: border-box;', desc: 'Giữ width 280px bao gồm cả padding và border.', apply: '.potion-box{box-sizing:border-box;}' },
-            { code: '  width: 280px;', desc: 'Đặt bề rộng tối đa của hộp.', apply: '.potion-box{width:280px;}' },
-            { code: '  padding: 20px;', desc: 'Thêm 20 pixel đệm ở cả bốn phía bên trong.', apply: '.potion-box{padding:20px;}' },
-            { code: '  border: 3px solid #c7ab6b;', desc: 'Thêm viền đồng dày 3 pixel.', apply: '.potion-box{border:3px solid #c7ab6b;}' },
-            { code: '  margin: 16px auto;', desc: 'Tạo lề dọc và căn giữa hộp theo chiều ngang.', apply: '.potion-box{margin:16px auto;}' },
+            { code: '.potion-box {', desc: 'Chọn chiếc vạc chứa nội dung.', diff: 'Mục tiêu: Hộp .potion-box', apply: '' },
+            { code: '  box-sizing: border-box;', desc: 'Chuyển cơ chế tính kích thước sang border-box: padding và border sẽ nằm gọn bên trong width.', diff: 'Bật cơ chế giữ nguyên kích thước tổng', apply: '.potion-box{box-sizing:border-box;}' },
+            { code: '  width: 280px;', desc: 'Mở rộng chiều rộng hộp từ 180px lên đúng 280px.', diff: 'Hộp giãn rộng ra 280px', apply: '.potion-box{width:280px;}' },
+            { code: '  padding: 20px;', desc: 'Tăng khoảng đệm bên trong từ 4px lên 20px ở cả 4 phía.', diff: 'Đệm bên trong tăng mạnh lên 20px', apply: '.potion-box{padding:20px;}' },
+            { code: '  border: 3px solid #c7ab6b;', desc: 'Vẽ khung viền đồng thau dày 3px bao quanh lớp đệm.', diff: 'Viền đồng thau dày 3px xuất hiện', apply: '.potion-box{border:3px solid #c7ab6b;}' },
+            { code: '  margin: 16px auto;', desc: 'Tạo lề dọc 16px và tự động căn giữa hộp theo chiều ngang.', diff: 'Hộp được căn giữa với lề 16px', apply: '.potion-box{margin:16px auto;}' },
             { code: '}', desc: 'Kết thúc quy tắc Box Model.', apply: '' }
           ]
         },
         exercise: {
           title: 'Bài tập 3 · Chiếc hộp vừa vặn', brief: 'Giữ chiều rộng 280px và tạo đệm 20px, viền 3px màu đồng.', requirements: ['box-sizing: border-box', 'width: 280px', 'padding: 20px', 'border: 3px solid #c7ab6b'],
+          theoryNote: 'Khai báo <code>box-sizing: border-box;</code> giúp <code>padding: 20px;</code> và <code>border: 3px solid #c7ab6b;</code> không làm hộp vượt quá <code>width: 280px;</code>.',
           starter: '.potion-box {\n  box-sizing: border-box;\n  width: ____;\n  padding: ____;\n  border: 3px solid #c7ab6b;\n}',
           hint: 'Điền width: 280px và padding: 20px. Nhớ giữ box-sizing: border-box.',
           baseCss: '.potion-box{display:grid;place-items:center;min-height:130px;background:#132019;font-family:Georgia,serif;font-size:1.2rem;text-align:center}',
@@ -1019,6 +1043,7 @@
         },
         project: {
           title: 'Dự án 3 · Kệ thuốc không tràn màn hình', brief: 'Tạo một thẻ bài giới hạn chiều rộng, căn giữa và có đệm thoải mái.', requirements: ['.potion-card', 'width: 320px', 'max-width: 100%', 'margin: 24px auto', 'padding: 20px'],
+          theoryNote: 'Kết hợp <code>width: 320px;</code> và <code>max-width: 100%;</code> là mẫu chuẩn responsive: trên máy tính thẻ rộng 320px, trên điện thoại hẹp hơn 320px thẻ tự thu gọn vừa khít khung.',
           starter: '.potion-card {\n  width: 320px;\n  /* Thêm max-width, margin và padding */\n}',
           hint: 'Thêm max-width: 100%; margin: 24px auto; và padding: 20px; vào .potion-card.',
           baseCss: '.potion-card{border:1px solid #485744;border-radius:10px;background:#132019;font-family:Georgia,serif;text-align:center}.potion-card strong{display:block;font-size:1.2rem}.potion-card span{color:#a59e8c}',
@@ -1039,37 +1064,39 @@
         recap: ['<code>display: none</code> không giữ chỗ; <code>visibility: hidden</code> giữ chỗ; <code>opacity: 0</code> trong suốt nhưng vẫn có thể nhận sự kiện.', 'Alpha trong <code>rgba()</code> chỉ ảnh hưởng màu đó; <code>opacity</code> ảnh hưởng cả phần tử lẫn toàn bộ nội dung con.', 'Mỗi lớp <code>box-shadow</code> gồm x, y, blur, spread và màu; thêm <code>inset</code> để tạo bóng trong thay vì bóng ngoài.', '<code>backdrop-filter</code>, opacity và bóng lớn có thể tạo stacking context hoặc tốn GPU; hạn chế bề mặt lớn và kiểm tra trên thiết bị yếu.'],
         pitfall: 'Dùng <code>opacity: 0</code> để “xóa” nút nhưng vẫn để nút nhận click; hãy kết hợp <code>pointer-events: none</code>, <code>visibility: hidden</code> hoặc <code>display: none</code> phù hợp.',
         theory: [
-          { title: 'Ba cách biến một phần tử thành vô hình', html: '<p><code>display: none</code> loại phần tử khỏi luồng và không giữ chỗ. <code>visibility: hidden</code> ẩn nội dung nhưng vẫn giữ không gian. <code>opacity: 0</code> làm trong suốt toàn bộ phần tử nhưng nó vẫn có thể nhận tương tác.</p>' },
-          { title: 'Kênh alpha và bóng nhiều lớp', html: '<p><code>rgba(199, 171, 107, 0.4)</code> gồm đỏ, xanh lục, xanh dương và alpha từ 0 đến 1. Nhiều lớp <code>box-shadow</code> cách nhau bằng dấu phẩy giúp vật thể có bóng sát và bóng lan rộng hơn.</p>' },
-          { title: 'Kính mờ và hiệu năng', html: '<p><code>backdrop-filter: blur(8px)</code> làm mờ nền phía sau phần tử. Hiệu ứng này đẹp nhưng tốn tài nguyên; hãy dùng trên một vài bề mặt nhỏ, không phủ kín toàn trang.</p>' }
+          { title: '1. Ba cách biến một phần tử thành vô hình', html: '<p>• <code>display: none</code>: Gỡ bỏ phần tử khỏi luồng trang web và không giữ lại không gian.<br>• <code>visibility: hidden</code>: Ẩn hình ảnh nhưng vẫn giữ nguyên khoảng trống cũ và không nhận click.<br>• <code>opacity: 0</code>: Làm trong suốt toàn bộ phần tử (kể cả chữ con) nhưng vẫn có thể nhận sự kiện chuột trừ khi thêm <code>pointer-events: none</code>.</p>' },
+          { title: '2. Kênh Alpha rgba() & Bóng đổ đa tầng tự nhiên', html: '<p><code>rgba(24, 39, 30, 0.72)</code> chỉ làm mờ phần màu nền (alpha 0.72 = đục 72%), giữ cho chữ bên trong sắc nét 100%! Để tạo chiều sâu thật như ánh nến thư viện, hãy xếp nhiều lớp <code>box-shadow</code>: lớp thứ nhất sát chân hộp (blur nhỏ, đậm hơn), lớp thứ hai lan rộng tạo bóng môi trường.</p>' },
+          { title: '3. Hiệu ứng kính mờ backdrop-filter & Hiệu năng GPU', html: '<p><code>backdrop-filter: blur(8px)</code> làm mờ mọi chi tiết nằm phía sau phần tử bán trong suốt. Hiệu ứng này tốn tài nguyên GPU nếu phủ diện tích lớn hoặc có chuyển động liên tục, nên chỉ dùng tiết chế trên thanh điều hướng hoặc thẻ nổi.</p>' }
         ],
-        tags: [{ tag: '<div>', effect: 'Tạo lớp nền có thể đặt opacity và box-shadow.' }, { tag: '<span>', effect: 'Hiển thị chữ nổi trên lớp trong suốt.' }, { tag: '<body>', effect: 'Là nền chung để quan sát màu alpha và hiệu ứng kính mờ.' }],
-        properties: [{ name: 'opacity', effect: 'Đặt độ mờ của toàn bộ phần tử và nội dung con.' }, { name: 'rgba()', effect: 'Tạo màu có kênh alpha riêng cho nền.' }, { name: 'box-shadow', effect: 'Thêm một hoặc nhiều lớp bóng.' }, { name: 'backdrop-filter', effect: 'Làm mờ nằm sau bề mặt phần tử.' }],
+        tags: [{ tag: '<div>', effect: 'Tạo lớp màng phủ hoặc thẻ nổi có thể đặt màu nền rgba() và box-shadow.' }, { tag: '<span>', effect: 'Hiển thị nhãn chữ sắc nét nằm trên nền bán trong suốt.' }, { tag: '<body>', effect: 'Lớp nền chứa họa tiết giúp kiểm chứng rõ độ xuyên thấu của rgba() và opacity.' }],
+        properties: [{ name: 'opacity', effect: 'Đặt độ mờ đục từ 0 đến 1 cho toàn bộ phần tử và các thẻ con bên trong.' }, { name: 'rgba()', effect: 'Định nghĩa màu kèm độ trong suốt alpha (0–1) chỉ riêng cho thuộc tính màu đó.' }, { name: 'box-shadow', effect: 'Tạo một hoặc nhiều lớp bóng: offset-x offset-y blur-radius color.' }, { name: 'backdrop-filter', effect: 'Làm mờ phần nền nằm sau bề mặt bán trong suốt của phần tử.' }],
         inspector: {
           filename: 'invisibility.css',
-          baseCss: '.cloak-panel{display:grid;place-items:center;min-width:260px;min-height:150px;border:1px solid #485744;border-radius:8px;background:repeating-linear-gradient(45deg,#142219,#142219 12px,#18271e 12px,#18271e 24px);font-family:Georgia,serif;transition:all .2s ease}.cloak-panel strong{font-size:1.25rem}',
+          baseCss: '.cloak-panel{display:grid;place-items:center;min-width:260px;min-height:150px;border:1px solid #485744;border-radius:8px;background:repeating-linear-gradient(45deg,#142219,#142219 12px,#1f3527 12px,#1f3527 24px);font-family:Georgia,serif;transition:all .25s ease}.cloak-panel strong{font-size:1.25rem}',
           targetHtml: '<div class="cloak-panel"><strong>Áo Choàng Tàng Hình</strong><span>Ánh sáng đi qua từng lớp vải</span></div>',
           lines: [
-            { code: '.cloak-panel {', desc: 'Chọn bề mặt áo choàng trong vùng xem trước.', apply: '' },
-            { code: '  background: rgba(24, 39, 30, 0.72);', desc: 'Tạo nền xanh rêu đục 72%, để hơi lộ họa tiết phía sau.', apply: '.cloak-panel{background:rgba(24,39,30,.72);}' },
-            { code: '  box-shadow: 0 4px 10px rgba(0,0,0,.35),', desc: 'Lớp bóng thứ nhất tạo khoảng cách nhỏ với mặt đất.', apply: '.cloak-panel{box-shadow:0 4px 10px rgba(0,0,0,.35);}' },
-            { code: '              0 18px 40px rgba(0,0,0,.5);', desc: 'Lớp bóng thứ hai lan rộng, tạo chiều sâu huyền bí.', apply: '.cloak-panel{box-shadow:0 4px 10px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.5);}' },
-            { code: '  opacity: 0.85;', desc: 'Làm toàn bộ áo và chữ còn 85% độ đục.', apply: '.cloak-panel{opacity:.85;}' },
-            { code: '}', desc: 'Đóng quy tắc; nhiều giá trị shadow vẫn thuộc cùng một khai báo.', apply: '' }
+            { code: '.cloak-panel {', desc: 'Chọn bề mặt áo choàng trong vùng xem trước.', diff: 'Mục tiêu: Thẻ .cloak-panel', apply: '' },
+            { code: '  background: rgba(24, 39, 30, 0.72);', desc: 'Thay nền sọc đặc bằng lớp phủ xanh rêu đục 72%, giúp chữ dễ đọc hơn hẳn.', diff: 'Nền chuyển sang bán trong suốt 72%', apply: '.cloak-panel{background:rgba(24,39,30,.72);}' },
+            { code: '  box-shadow: 0 4px 10px rgba(0,0,0,.35),', desc: 'Lớp bóng thứ nhất (blur 10px) tạo đường tiếp xúc sát mặt bàn.', diff: 'Thêm lớp bóng sát chân thẻ', apply: '.cloak-panel{box-shadow:0 4px 10px rgba(0,0,0,.35);}' },
+            { code: '              0 18px 40px rgba(0,0,0,.5);', desc: 'Lớp bóng thứ hai (blur 40px) lan tỏa rộng, tạo cảm giác thẻ nổi hẳn lên.', diff: 'Thêm lớp bóng lan tỏa tạo độ nổi 3D', apply: '.cloak-panel{box-shadow:0 4px 10px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.5);}' },
+            { code: '  opacity: 0.85;', desc: 'Giảm độ đục toàn bộ thẻ (gồm cả chữ và viền) xuống còn 85%.', diff: 'Toàn bộ thẻ mờ nhẹ còn 85%', apply: '.cloak-panel{opacity:.85;}' },
+            { code: '}', desc: 'Đóng quy tắc; nhiều lớp shadow phân tách bằng dấu phẩy trong cùng 1 khai báo.', apply: '' }
           ]
         },
         exercise: {
           title: 'Bài tập 4 · Lớp sương bán trong suốt', brief: 'Dùng rgba cho nền và opacity 0.85 cho toàn bộ thẻ.', requirements: ['.mist-panel', 'background: rgba(24, 39, 30, 0.72)', 'opacity: 0.85'],
+          theoryNote: 'Sử dụng hàm <code>rgba(R, G, B, Alpha)</code> cho <code>background</code> để giữ độ xuyên thấu của nền, đồng thời thử <code>opacity: 0.85</code> lên toàn khối <code>.mist-panel</code>.',
           starter: '.mist-panel {\n  background: ____;\n  opacity: 0.85;\n}',
-          hint: 'Thế ____ bằng rgba(24, 39, 30, 0.72). Alpha 0,72 tạo độ đục 72%.',
+          hint: 'Thế ____ bằng rgba(24, 39, 30, 0.72). Alpha 0.72 tạo độ đục 72%.',
           baseCss: '.mist-panel{display:grid;place-items:center;width:250px;height:155px;border:1px solid #6f7a63;border-radius:10px;background:repeating-linear-gradient(45deg,#263b2c,#263b2c 14px,#324936 14px,#324936 28px);font-family:Georgia,serif;font-size:1.25rem;text-align:center}',
           previewHtml: '<div class="mist-panel">Lớp sương</div>', xp: 40,
           validator: (css) => normalizeCss(css).includes('.mist-panel{') && hasDeclaration(css, 'background', 'rgba(24,39,30,0.72)') && hasDeclaration(css, 'opacity', '0.85')
         },
         project: {
           title: 'Dự án 4 · Thiệp mời huyền bí', brief: 'Tạo thiệp nổi trên nền với hai lớp bóng và màu nền bán trong suốt.', requirements: ['.invitation', 'rgba(', 'box-shadow:', 'border-radius: 14px'],
+          theoryNote: 'Khai báo <code>background: rgba(...);</code> để nền thiệp hơi xuyên thấu, kết hợp 2 lớp <code>box-shadow</code> cách nhau bởi dấu phẩy và <code>border-radius: 14px;</code> để hoàn thiện tấm thiệp nổi.',
           starter: '.invitation {\n  padding: 22px 28px;\n  border: 1px solid #c7ab6b;\n  /* Thêm rgba và box-shadow */\n}',
-          hint: 'Đặt background: rgba(18, 30, 23, 0.82); box-shadow: 0 3px 8px rgba(0,0,0,.3), 0 18px 35px rgba(0,0,0,.45);',
+          hint: 'Đặt background: rgba(18, 30, 23, 0.82); box-shadow: 0 3px 8px rgba(0,0,0,.3), 0 18px 35px rgba(0,0,0,.45); border-radius: 14px;',
           baseCss: '.invitation{display:grid;place-items:center;width:300px;min-height:145px;background:repeating-linear-gradient(45deg,#213327,#213327 15px,#2b4231 15px,#2b4231 30px);font-family:Georgia,serif;text-align:center}.invitation strong{font-size:1.25rem}',
           previewHtml: '<div class="invitation"><strong>Mời dự tiệc trăng</strong><span>Đại Sảnh Đường · 20:00</span></div>', xp: 80,
           validator: (css) => normalizeCss(css).includes('.invitation{') && normalizeCss(css).includes('rgba(') && normalizeCss(css).includes('box-shadow:') && hasDeclaration(css, 'border-radius', '14px')
@@ -1088,27 +1115,28 @@
         recap: ['Flex container quản lý các item theo một trục chính; <code>flex-direction</code> đổi hàng/cột và làm trục chính, trục phụ đổi theo.', '<code>justify-content</code> phân bổ không gian trên trục chính; <code>align-items</code> căn item trên trục phụ; <code>align-self</code> ghi đè cho một item.', '<code>flex: 1</code> tương đương <code>1 1 0%</code>; <code>flex-basis</code> là kích thước khởi đầu trước khi co giãn, không phải width cuối cùng.', 'Dùng <code>flex-wrap: wrap</code> và <code>min-width: 0</code> cho nội dung dài; <code>gap</code> thay thế nhiều margin thủ công và không tạo khoảng trống ngoài cùng.'],
         pitfall: 'Căn bằng <code>align-items</code> khi item đang tràn theo trục chính thường không có tác dụng mong muốn; hãy kiểm tra <code>flex-direction</code> và <code>flex-wrap</code> trước.',
         theory: [
-          { title: 'Một hướng chảy, hai trục', html: '<p>Khi cha có <code>display: flex</code>, các con trở thành flex item. Mặc định chảy theo hàng: trục chính nằm ngang, trục phụ nằm dọc. Đổi <code>flex-direction: column</code> để trục chính chạy dọc.</p>' },
-          { title: 'Phân bổ và căn chỉnh', html: '<p><code>justify-content</code> phân bổ không gian theo trục chính. <code>align-items</code> căn các item theo trục phụ. <code>gap</code> tạo khoảng cách đều giữa item mà không cần margin thủ công.</p>' },
-          { title: 'Co giãn và xuống dòng', html: '<p><code>flex: 1</code> cho phép item lớn để lấp không gian trống. <code>flex-wrap: wrap</code> cho phép item xuống hàng khi hết chỗ. Dùng <code>min-width: 0</code> trên item chứa văn bản dài để tránh tràn.</p>' }
+          { title: '1. Một hướng chảy, hai trục vuông góc', html: '<p>Khi thẻ cha đặt <code>display: flex;</code>, các thẻ con trực tiếp trở thành <strong>Flex Item</strong>. Mặc định <code>flex-direction: row</code> nên <strong>Trục chính (Main Axis)</strong> nằm ngang, còn <strong>Trục phụ (Cross Axis)</strong> nằm dọc. Khi đổi thành <code>flex-direction: column</code>, hai trục sẽ hoán đổi vai trò cho nhau.</p>' },
+          { title: '2. Phân bổ không gian: justify-content, align-items & gap', html: '<p>• <code>justify-content</code>: Căn các item dọc theo <strong>Trục chính</strong> (<code>flex-start</code>, <code>center</code>, <code>space-between</code>, <code>space-around</code>).<br>• <code>align-items</code>: Căn các item dọc theo <strong>Trục phụ</strong> (<code>stretch</code>, <code>center</code>, <code>flex-start</code>).<br>• <code>gap</code>: Tạo khoảng trống đều đặn giữa các item mà không sinh khoảng thừa ở hai mép ngoài.</p>' },
+          { title: '3. Co giãn linh hoạt & Xử lý tràn dòng', html: '<p><code>flex: 1;</code> cho phép item tự dãn ra lấp đầy phần trống còn lại. Với màn hình hẹp, thêm <code>flex-wrap: wrap;</code> để item tự động xuống hàng và đặt <code>min-width: 0;</code> cho item chứa chữ dài để tránh phá vỡ khung.</p>' }
         ],
-        tags: [{ tag: '<nav>', effect: 'Nhóm các liên kết điều hướng; thường dùng flex để căn ngang.' }, { tag: '<button>', effect: 'Tạo từng mục tương tác trong hàng flex.' }, { tag: '<div>', effect: 'Tạo flex container chứa các món ăn hoặc thẻ.' }],
-        properties: [{ name: 'display: flex', effect: 'Kích hoạt bố cục Flexbox.' }, { name: 'justify-content', effect: 'Phân bổ item trên trục chính.' }, { name: 'align-items', effect: 'Căn item trên trục phụ.' }, { name: 'gap', effect: 'Tạo khoảng cách giữa hàng và cột.' }, { name: 'flex: 1', effect: 'Cho item co giãn chiếm không gian khả dụng.' }],
+        tags: [{ tag: '<nav>', effect: 'Thẻ ngữ nghĩa chứa thanh điều hướng; thường dùng display: flex để dàn ngang các liên kết.' }, { tag: '<a>', effect: 'Thẻ liên kết chuyển hướng; khi nằm trong flex container trở thành flex item có thể căn padding.' }, { tag: '<div>', effect: 'Đóng vai trò Flex Container (.feast) hoặc các món ăn con (.dish).' }],
+        properties: [{ name: 'display: flex', effect: 'Biến phần tử cha thành Flex Container, xếp các con trên cùng một hàng.' }, { name: 'justify-content', effect: 'Căn chỉnh và phân bổ khoảng trống theo trục chính (mặc định là chiều ngang).' }, { name: 'align-items', effect: 'Căn chỉnh các item theo trục phụ (mặc định là chiều dọc).' }, { name: 'gap', effect: 'Đặt khoảng cách giữa các item bên trong container.' }, { name: 'flex: 1', effect: 'Cho phép item co giãn chiếm đều phần không gian trống.' }],
         inspector: {
           filename: 'great-hall.css',
-          baseCss: '.feast{display:flex;width:100%;max-width:430px;gap:0;background:#111b14;border:1px solid #485744;border-radius:10px;padding:12px}.dish{flex:0 0 auto;padding:12px 14px;border-radius:7px;background:#24382a;font-family:Georgia,serif;font-size:.88rem;text-align:center}.dish:nth-child(2){background:#4a2730}.dish:nth-child(3){background:#493f26}',
+          baseCss: '.feast{display:block;width:100%;max-width:430px;min-height:94px;gap:0;background:#111b14;border:1px solid #485744;border-radius:10px;padding:12px}.dish{flex:0 0 auto;padding:10px 14px;border-radius:7px;background:#24382a;font-family:Georgia,serif;font-size:.88rem;text-align:center}.dish:nth-child(2){background:#4a2730}.dish:nth-child(3){background:#493f26}',
           targetHtml: '<div class="feast"><div class="dish">Gryffindor</div><div class="dish">Slytherin</div><div class="dish">Ravenclaw</div></div>',
           lines: [
-            { code: '.feast {', desc: 'Chọn dãy bàn tiệc.', apply: '' },
-            { code: '  display: flex;', desc: 'Đặt ba món ăn trên cùng một hàng flex.', apply: '.feast{display:flex;}' },
-            { code: '  justify-content: space-between;', desc: 'Đẩy món đầu và món cuối ra hai mép, chia khoảng trống ở giữa.', apply: '.feast{justify-content:space-between;}' },
-            { code: '  align-items: center;', desc: 'Căn các món theo giữa trục phụ.', apply: '.feast{align-items:center;}' },
-            { code: '  gap: 14px;', desc: 'Tạo khoảng cách 14 pixel giữa các món.', apply: '.feast{gap:14px;}' },
+            { code: '.feast {', desc: 'Chọn dãy bàn tiệc đang xếp dọc mặc định (block).', diff: 'Mục tiêu: Khung .feast', apply: '' },
+            { code: '  display: flex;', desc: 'Kích hoạt Flexbox: 3 đĩa ăn lập tức chuyển từ xếp dọc sang nằm trên 1 hàng ngang.', diff: '3 món ăn xếp thành 1 hàng ngang', apply: '.feast{display:flex;}' },
+            { code: '  justify-content: space-between;', desc: 'Đẩy món đầu và món cuối sát hai mép, chia đều khoảng trống ở giữa.', diff: 'Dàn đều ra hai mép bàn', apply: '.feast{justify-content:space-between;}' },
+            { code: '  align-items: center;', desc: 'Căn các món vào chính giữa chiều cao của bàn tiệc.', diff: 'Căn giữa theo chiều dọc', apply: '.feast{align-items:center;}' },
+            { code: '  gap: 14px;', desc: 'Đảm bảo khoảng cách tối thiểu giữa các món luôn là 14px.', diff: 'Khoảng cách tối thiểu 14px giữa các món', apply: '.feast{gap:14px;}' },
             { code: '}', desc: 'Kết thúc quy tắc bố cục bàn tiệc.', apply: '' }
           ]
         },
         exercise: {
-          title: 'Bài tập 5 · Sắp xuyên bàn tiệc', brief: 'Biến .feast thành flex và dàn đều các món ăn.', requirements: ['display: flex', 'justify-content: space-between', 'gap: 14px'],
+          title: 'Bài tập 5 · Sắp xếp bàn tiệc', brief: 'Biến .feast thành flex và dàn đều các món ăn.', requirements: ['display: flex', 'justify-content: space-between', 'gap: 14px'],
+          theoryNote: 'Khai báo <code>display: flex;</code> để các thẻ <code>&lt;div class="dish"&gt;</code> xếp ngang, sau đó dùng <code>justify-content: space-between;</code> để đẩy đều ra hai đầu bàn.',
           starter: '.feast {\n  display: flex;\n  justify-content: ____;\n  gap: 14px;\n}',
           hint: 'Thế ____ bằng space-between để đẩy các món ra hai đầu.',
           baseCss: '.feast{width:360px;padding:12px;background:#111b14;border:1px solid #485744;border-radius:9px}.dish{padding:12px 14px;border-radius:6px;background:#24382a;font-family:Georgia,serif}',
@@ -1117,6 +1145,7 @@
         },
         project: {
           title: 'Dự án 5 · Thanh điều hướng Đại Sảnh', brief: 'Tạo một hàng liên kết cân đối, có khoảng cách và căn giữa.', requirements: ['.hall-nav', 'display: flex', 'justify-content: center', 'align-items: center', 'gap: 12px'],
+          theoryNote: 'Thẻ <code>&lt;nav class="hall-nav"&gt;</code> chứa 3 thẻ <code>&lt;a&gt;</code>. Đặt <code>display: flex;</code>, <code>justify-content: center;</code> và <code>align-items: center;</code> để đưa cả hàng nút vào trung tâm.',
           starter: '.hall-nav {\n  padding: 14px;\n  background: #17241c;\n  /* Hoàn thành bố cục flex */\n}',
           hint: 'Thêm display: flex; justify-content: center; align-items: center; gap: 12px;',
           baseCss: '.hall-nav a{display:inline-block;padding:8px 14px;border:1px solid #4d5d48;border-radius:7px;color:#ead9ad;text-decoration:none;font-family:Georgia,serif}',
@@ -1137,26 +1166,27 @@
         recap: ['Grid track có thể là <code>px</code>, <code>%</code>, <code>fr</code> hoặc <code>minmax()</code>; <code>repeat()</code> rút gọn nhiều track lặp lại.', '<code>auto-fit</code> cho phép track co giãn và tự thu gọn; <code>auto-fill</code> giữ số track trống khi còn chỗ, rất hữu ích cho thư viện ảnh.', '<code>grid-template-areas</code> tạo vùng hình chữ nhật có tên; mỗi item dùng <code>grid-area</code>, nhưng không được ghép vùng không liền nhau.', 'Grid có track tường minh và track ngầm; <code>grid-auto-flow</code>, <code>grid-auto-rows</code> và các thuộc tính căn chỉnh giúp xử lý nội dung sinh thêm.'],
         pitfall: 'Item có nội dung dài có thể làm track mở rộng ngoài dự kiến; thử <code>minmax(0, 1fr)</code> và <code>min-width: 0</code> thay vì chỉ giảm font chữ.',
         theory: [
-          { title: 'Khi nào nên dùng Grid', html: '<p>Grid mạnh khi cần kiểm soát đồng thời hàng và cột: bố cục trang, thư viện ảnh, dashboard. Flexbox phù hợp hơn cho thanh điều hướng hoặc một dãy phần tử chảy theo một hướng.</p>' },
-          { title: 'Cột linh hoạt với fr và minmax', html: '<p><code>1fr</code> chia không gian còn lại thành các phần bằng nhau. <code>repeat(3, 1fr)</code> tạo ba cột. <code>minmax(220px, 1fr)</code> giữ cột tối thiểu 220 pixel nhưng vẫn co giãn.</p>' },
-          { title: 'Đặt tên cho từng vùng', html: '<p><code>grid-template-areas</code> cho phép viết bố cục như một sơ đồ: <code>"header header" "sidebar main" "footer footer"</code>. Mỗi item dùng <code>grid-area</code> để nhận tên vùng tương ứng.</p>' }
+          { title: '1. Khi nào dùng CSS Grid thay vì Flexbox?', html: '<p><strong>Flexbox</strong> tối ưu cho bố cục 1 chiều (một thanh điều hướng hoặc một hàng thẻ). <strong>CSS Grid</strong> kiểm soát đồng thời cả <strong>hàng (rows)</strong> và <strong>cột (columns)</strong> cùng lúc, lý tưởng cho bố cục tổng thể trang web, bảng tin hoặc thư viện thẻ.</p>' },
+          { title: '2. Đơn vị phân số fr, repeat() và minmax()', html: '<p>• <code>1fr</code> (fraction) tự động chia phần không gian còn lại thành các phần bằng nhau.<br>• <code>repeat(3, 1fr)</code> viết gọn cho <code>1fr 1fr 1fr</code> (3 cột đều nhau).<br>• <code>repeat(auto-fit, minmax(220px, 1fr))</code> tự động chia số cột tùy theo chiều rộng màn hình mà không cần viết media query.</p>' },
+          { title: '3. Quy hoạch bản đồ bằng grid-template-areas', html: '<p>Bạn có thể vẽ trực tiếp sơ đồ trang bằng chữ: <code>grid-template-areas: "header header" "sidebar main" "footer footer";</code>. Sau đó, ở từng khối con chỉ cần khai báo <code>grid-area: header;</code> để đặt đúng vào ô quy định.</p>' }
         ],
-        tags: [{ tag: '<main>', effect: 'Vùng nội dung chính, có thể chiếm một ô grid.' }, { tag: '<aside>', effect: 'Vùng phụ như mục lục hoặc bảng điều khiển.' }, { tag: '<header>', effect: 'Phần đầu trang, thường trải rộng nhiều cột.' }],
-        properties: [{ name: 'display: grid', effect: 'Kích hoạt lưới hai chiều.' }, { name: 'grid-template-columns', effect: 'Định nghĩa số cột và độ rộng.' }, { name: 'grid-template-rows', effect: 'Định nghĩa số hàng và chiều cao.' }, { name: 'gap', effect: 'Tạo rãnh giữa hàng và cột.' }, { name: 'grid-area', effect: 'Đặt item vào vùng đã đặt tên.' }],
+        tags: [{ tag: '<main>', effect: 'Thẻ ngữ nghĩa chứa nội dung chính duy nhất của trang, thường đặt vào vùng main của Grid.' }, { tag: '<aside>', effect: 'Thẻ chứa nội dung phụ trợ (mục lục, thanh bên), thường đặt vào vùng sidebar.' }, { tag: '<header> / <footer>', effect: 'Đầu trang và chân trang; có thể trải dài qua nhiều cột trong Grid.' }],
+        properties: [{ name: 'display: grid', effect: 'Kích hoạt hệ thống lưới 2 chiều cho phần tử cha.' }, { name: 'grid-template-columns', effect: 'Quy định số cột và kích thước từng cột (ví dụ: repeat(3, 1fr)).' }, { name: 'grid-template-areas', effect: 'Đặt tên trực quan cho các vùng ô trong lưới.' }, { name: 'gap', effect: 'Tạo khoảng rãnh giữa các hàng và các cột.' }, { name: 'grid-area', effect: 'Chỉ định phần tử con nằm vào vùng tên nào.' }],
         inspector: {
           filename: 'marauders-map.css',
           baseCss: '.map-grid{display:block;width:100%;max-width:420px;background:#111b14;border:1px solid #485744;border-radius:10px;padding:12px}.room{padding:17px 10px;margin-top:7px;border:1px solid #4d5d48;border-radius:6px;background:#213126;font-family:Georgia,serif;text-align:center;font-size:.85rem}',
           targetHtml: '<div class="map-grid"><div class="room">Thư Viện</div><div class="room">Đại Sảnh</div><div class="room">Hầm Ngục</div></div>',
           lines: [
-            { code: '.map-grid {', desc: 'Chọn vùng chứa bản đồ.', apply: '' },
-            { code: '  display: grid;', desc: 'Kích hoạt hệ thống lưới hai chiều.', apply: '.map-grid{display:grid;}' },
-            { code: '  grid-template-columns: repeat(3, 1fr);', desc: 'Tạo ba cột bằng nhau; fr chia không gian còn lại.', apply: '.map-grid{grid-template-columns:repeat(3,1fr);}' },
-            { code: '  gap: 10px;', desc: 'Tạo rãnh 10 pixel giữa hàng và cột.', apply: '.map-grid{gap:10px;}' },
+            { code: '.map-grid {', desc: 'Chọn vùng chứa bản đồ đang xếp dọc 3 phòng.', diff: 'Mục tiêu: Lưới .map-grid', apply: '' },
+            { code: '  display: grid;', desc: 'Kích hoạt hệ thống lưới CSS Grid (các phòng chuẩn bị chia cột).', diff: 'Kích hoạt chế độ CSS Grid', apply: '.map-grid{display:grid;}' },
+            { code: '  grid-template-columns: repeat(3, 1fr);', desc: 'Chia đều chiều ngang thành 3 cột bằng nhau (mỗi cột 1fr).', diff: '3 phòng tự động xếp thành 3 cột đều nhau', apply: '.map-grid{grid-template-columns:repeat(3,1fr);}' },
+            { code: '  gap: 10px;', desc: 'Tạo rãnh 10px thông thoáng giữa các ô phòng.', diff: 'Thêm rãnh 10px ngăn cách 3 phòng', apply: '.map-grid{gap:10px;}' },
             { code: '}', desc: 'Kết thúc quy tắc lưới.', apply: '' }
           ]
         },
         exercise: {
           title: 'Bài tập 6 · Ba căn phòng', brief: 'Tạo lưới ba cột bằng nhau với khoảng cách 10px.', requirements: ['display: grid', 'grid-template-columns: repeat(3, 1fr)', 'gap: 10px'],
+          theoryNote: 'Dùng <code>display: grid;</code> kết hợp <code>grid-template-columns: repeat(3, 1fr);</code> để tạo 3 cột bằng nhau và <code>gap: 10px;</code> để tạo khoảng cách.',
           starter: '.map-grid {\n  display: grid;\n  grid-template-columns: ____;\n  gap: 10px;\n}',
           hint: 'Thế ____ bằng repeat(3, 1fr). Mỗi 1fr chiếm một phần bằng nhau.',
           baseCss: '.map-grid{width:390px;padding:12px;background:#111b14;border:1px solid #485744;border-radius:9px}.room{padding:18px 10px;border:1px solid #4d5d48;border-radius:6px;background:#213126;text-align:center;font-family:Georgia,serif}',
@@ -1165,6 +1195,7 @@
         },
         project: {
           title: 'Dự án 6 · Sơ đồ trang Hogwarts', brief: 'Dùng grid-template-areas để tạo header, sidebar, main và footer.', requirements: ['display: grid', 'grid-template-columns: 120px 1fr', 'grid-template-areas', 'gap: 10px'],
+          theoryNote: 'Mỗi dòng trong <code>grid-template-areas</code> đại diện cho 1 hàng của lưới. Ví dụ <code>"header header"</code> giúp ô header trải rộng qua cả 2 cột (cột 1 rộng 120px, cột 2 chiếm phần còn lại 1fr).',
           starter: '.academy-layout {\n  display: grid;\n  /* Khai báo columns, areas và gap */\n}\n.header { grid-area: header; }\n.sidebar { grid-area: sidebar; }\n.main { grid-area: main; }\n.footer { grid-area: footer; }',
           hint: 'Dùng grid-template-columns: 120px 1fr; grid-template-areas: "header header" "sidebar main" "footer footer"; gap: 10px;',
           baseCss: '.academy-layout{width:420px;background:#111b14;border:1px solid #485744;border-radius:9px;padding:10px}.academy-layout>div{padding:13px;border:1px solid #4d5d48;border-radius:6px;background:#213126;font-family:Georgia,serif;font-size:.82rem}.header,.footer{background:#3e3827}.sidebar{background:#4a2730}',
@@ -1185,31 +1216,32 @@
         recap: ['<code>absolute</code> neo theo padding box của tổ tiên position gần nhất; nếu không có tổ tiên position, nó có thể neo theo initial containing block.', 'Dùng <code>inset</code> để đặt đồng thời top/right/bottom/left; khi item absolute có kích thước cố định, không cần khai báo cả bốn cạnh.', '<code>z-index</code> hoạt động trong stacking context, không phải một bảng xếp hạng toàn cục; opacity, transform và filter cũng có thể tạo stacking context.', '<code>sticky</code> cần ngưỡng như <code>top: 0</code> và có thể bị giới hạn bởi cha; <code>overflow</code> của cha có thể cắt hoặc thay đổi hành vi cuộn.'],
         pitfall: 'Đặt <code>z-index: 9999</code> không sửa được phần tử đang bị cha cắt bớt; hãy kiểm tra <code>overflow</code>, stacking context và đúng điểm tựa định vị.',
         theory: [
-          { title: 'Năm chế độ định vị', html: '<p><code>static</code> là luồng mặc định. <code>relative</code> dịch chuyển tương đối so với vị trí ban đầu. <code>absolute</code> thoát khỏi luồng và neo theo tổ tiên position gần nhất. <code>fixed</code> neo theo viewport. <code>sticky</code> vừa cuộn vừa ghim khi tới ngưỡng.</p>' },
-          { title: 'Cha relative, con absolute', html: '<p>Để Snitch bay trong sân thay vì bay theo toàn trang, đặt <code>position: relative</code> cho sân. Sau đó dùng <code>position: absolute</code> cùng <code>top</code> và <code>right</code> cho Snitch.</p>' },
-          { title: 'Thứ tự lớp xếp chồng', html: '<p><code>z-index</code> quyết định phần tử nào nằm trên. Giá trị lớn hơn thường nằm trên, nhưng chỉ hoạt động rõ ràng khi phần tử đã được position hoặc nằm trong flex/grid. Không nên dùng z-index rất lớn để che lỗi bố cục.</p>' }
+          { title: '1. Năm chế độ định vị Position', html: '<p>• <code>static</code>: Luồng tự nhiên mặc định (không nhận <code>top/right/z-index</code>).<br>• <code>relative</code>: Dịch chuyển nhẹ so với vị trí gốc nhưng vẫn giữ chỗ cũ, đồng thời làm điểm tựa cho con <code>absolute</code>.<br>• <code>absolute</code>: Thoát khỏi luồng và neo theo tổ tiên có <code>position</code> khác <code>static</code> gần nhất.<br>• <code>fixed</code>: Neo cố định vào khung nhìn màn hình.<br>• <code>sticky</code>: Tự động ghim khi cuộn chạm ngưỡng (vd: <code>top: 0</code>).</p>' },
+          { title: '2. Cặp đôi chuẩn mực: Cha relative & Con absolute', html: '<p>Nếu thẻ con đặt <code>position: absolute</code> mà thẻ cha quên đặt <code>position: relative</code>, con sẽ bay tuốt ra tận mép trình duyệt! Luôn đặt <code>position: relative</code> trên vùng chứa <code>.pitch</code> rồi mới đặt <code>position: absolute; top: 24px; right: 28px;</code> cho <code>.snitch</code>.</p>' },
+          { title: '3. Thứ tự xếp lớp z-index & Stacking Context', html: '<p><code>z-index</code> quyết định phần tử nào nằm đè lên trên, và chỉ hoạt động khi phần tử đã có <code>position</code> (hoặc là flex/grid item). Tránh dùng giá trị quá lớn như <code>99999</code> để vá lỗi; hãy kiểm soát <code>overflow</code> và stacking context của phần tử cha.</p>' }
         ],
-        tags: [{ tag: '<header>', effect: 'Thanh đầu trang thường được đặt position: sticky để ghim khi cuộn.' }, { tag: '<span>', effect: 'Đánh dấu Quả Snitch cần định vị absolute trong sân.' }, { tag: '<div>', effect: 'Tạo sân chứa position: relative làm điểm tựa.' }],
-        properties: [{ name: 'position', effect: 'Chọn cách phần tử tham gia vào luồng và định vị.' }, { name: 'top / right', effect: 'Đặt khoảng cách từ mép trên hoặc phải của vùng chứa.' }, { name: 'z-index', effect: 'Sắp xếp phần tử theo lớp xếp chồng.' }, { name: 'sticky', effect: 'Ghim phần tử sau khi cuộn tới ngưỡng đã đặt.' }],
+        tags: [{ tag: '<header>', effect: 'Thanh tiêu đề trên cùng, thường dùng position: sticky; top: 0 để luôn bám khi cuộn.' }, { tag: '<span>', effect: 'Thẻ nội tuyến nhẹ, khi đặt position: absolute sẽ có thể tự do định vị bằng top/right.' }, { tag: '<div>', effect: 'Thẻ vùng chứa (.pitch) đặt position: relative làm hệ tọa độ chuẩn cho phần tử con.' }],
+        properties: [{ name: 'position', effect: 'Xác định cơ chế định vị: static, relative, absolute, fixed, sticky.' }, { name: 'top / right', effect: 'Định khoảng cách từ mép trên và mép phải của hệ tọa độ cha.' }, { name: 'z-index', effect: 'Điều chỉnh thứ tự lớp xếp chồng theo trục Z (số lớn nằm trên).' }, { name: 'overflow', effect: 'Đặt hidden để cắt gọn phần tử con nếu bay vượt ra ngoài khung cha.' }],
         inspector: {
           filename: 'quidditch.css',
-          baseCss: '.pitch{width:100%;max-width:420px;height:205px;overflow:hidden;border:1px dashed #758166;border-radius:12px;background:repeating-linear-gradient(90deg,#17271c,#17271c 55px,#1d3022 55px,#1d3022 110px)}.pitch::after{content:"SÂN QUIDDITCH";position:absolute;left:16px;bottom:12px;color:#72806e;font-family:Georgia,serif;font-size:.75rem;letter-spacing:2px}.snitch{font-size:2.2rem;filter:drop-shadow(0 0 10px #d9bd6c)}',
+          baseCss: '.pitch{width:100%;max-width:420px;height:205px;overflow:visible;border:1px dashed #758166;border-radius:12px;background:repeating-linear-gradient(90deg,#17271c,#17271c 55px,#1d3022 55px,#1d3022 110px)}.pitch::after{content:"SÂN QUIDDITCH";position:absolute;left:16px;bottom:12px;color:#72806e;font-family:Georgia,serif;font-size:.75rem;letter-spacing:2px}.snitch{font-size:2.2rem;filter:drop-shadow(0 0 10px #d9bd6c)}',
           targetHtml: '<div class="pitch"><span class="snitch">S</span></div>',
           lines: [
-            { code: '.pitch {', desc: 'Chọn sân chứa Quả Snitch.', apply: '' },
-            { code: '  position: relative;', desc: 'Biến sân thành điểm tựa cho phần tử absolute bên trong.', apply: '.pitch{position:relative;}' },
-            { code: '  overflow: hidden;', desc: 'Giữ Quả Snitch không bay ra ngoài khung sân.', apply: '.pitch{overflow:hidden;}' },
+            { code: '.pitch {', desc: 'Chọn sân chứa Quả Snitch.', diff: 'Mục tiêu: Sân .pitch', apply: '' },
+            { code: '  position: relative;', desc: 'Biến sân thành điểm tựa tọa độ cho phần tử absolute bên trong.', diff: 'Sân trở thành gốc tọa độ (relative)', apply: '.pitch{position:relative;}' },
+            { code: '  overflow: hidden;', desc: 'Ẩn các chi tiết tràn mép để Quả Snitch luôn gọn trong khung sân.', diff: 'Cắt gọn phần tràn ra ngoài khung sân', apply: '.pitch{overflow:hidden;}' },
             { code: '}', desc: 'Kết thúc quy tắc của sân.', apply: '' },
             { code: '.snitch {', desc: 'Chọn Quả Snitch.', apply: '' },
-            { code: '  position: absolute;', desc: 'Cho Snitch thoát khỏi luồng và định vị theo sân.', apply: '.snitch{position:absolute;}' },
-            { code: '  top: 24px;', desc: 'Đặt Snitch cách mép trên sân 24 pixel.', apply: '.snitch{top:24px;}' },
-            { code: '  right: 28px;', desc: 'Đặt Snitch cách mép phải sân 28 pixel.', apply: '.snitch{right:28px;}' },
-            { code: '  z-index: 2;', desc: 'Đặt Snitch ở lớp trên các chi tiết trang trí của sân.', apply: '.snitch{z-index:2;}' },
+            { code: '  position: absolute;', desc: 'Tách Snitch khỏi luồng thường để định vị tự do theo sân.', diff: 'Snitch chuyển sang chế độ bay absolute', apply: '.snitch{position:absolute;}' },
+            { code: '  top: 24px;', desc: 'Đẩy Snitch xuống cách mép trên sân đúng 24 pixel.', diff: 'Dịch chuyển cách mép trên 24px', apply: '.snitch{top:24px;}' },
+            { code: '  right: 28px;', desc: 'Neo Snitch về phía bên phải, cách mép phải sân 28 pixel.', diff: 'Bay sang góc phải, cách mép 28px', apply: '.snitch{right:28px;}' },
+            { code: '  z-index: 2;', desc: 'Đặt Snitch ở lớp trên cùng, nổi rõ hơn các lớp nền sân.', diff: 'Nâng thứ tự lớp z-index lên 2', apply: '.snitch{z-index:2;}' },
             { code: '}', desc: 'Đóng quy tắc Snitch.', apply: '' }
           ]
         },
         exercise: {
           title: 'Bài tập 7 · Bay trong sân', brief: 'Định vị .snitch tuyệt đối, cách trên 20px và phải 30px.', requirements: ['position: absolute', 'top: 20px', 'right: 30px'],
+          theoryNote: 'Trong vùng xem trước, thẻ cha <code>.pitch</code> đã có sẵn <code>position: relative;</code>. Bạn chỉ cần đặt <code>position: absolute;</code> kèm <code>top: 20px;</code> và <code>right: 30px;</code> cho <code>.snitch</code>.',
           starter: '.snitch {\n  position: absolute;\n  top: ____;\n  right: ____;\n}',
           hint: 'Điền top: 20px và right: 30px. Sân trong preview đã có position: relative.',
           baseCss: '.pitch{position:relative;width:370px;height:180px;border:1px dashed #758166;border-radius:12px;background:#17271c}.snitch{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#c7ab6b;color:#171b12;font-family:Georgia,serif;font-weight:bold}',
@@ -1218,11 +1250,12 @@
         },
         project: {
           title: 'Dự án 7 · Bảng điểm nổi trên sân', brief: 'Tạo sân relative và đặt bảng điểm absolute vào góc trên phải với z-index cao hơn.', requirements: ['.quidditch-pitch', 'position: relative', '.score-board', 'position: absolute', 'z-index: 5'],
+          theoryNote: 'Gắn <code>position: relative;</code> vào <code>.quidditch-pitch</code> để làm mốc tọa độ, rồi gắn <code>position: absolute; top: 14px; right: 14px; z-index: 5;</code> vào <code>.score-board</code>.',
           starter: '.quidditch-pitch {\n  /* Thêm position: relative */\n}\n.score-board {\n  /* Thêm absolute, top, right và z-index */\n}',
           hint: 'Cho .quidditch-pitch position: relative. Cho .score-board position: absolute; top: 14px; right: 14px; z-index: 5;',
           baseCss: '.quidditch-pitch{width:390px;height:190px;overflow:hidden;border:1px solid #4d5d48;border-radius:12px;background:repeating-linear-gradient(90deg,#17271c,#17271c 60px,#1d3022 60px,#1d3022 120px)}.score-board{padding:8px 14px;border:1px solid #c7ab6b;border-radius:7px;background:#101912;color:#ead9ad;font-family:Georgia,serif}',
           previewHtml: '<div class="quidditch-pitch"><div class="score-board">Gryffindor 120 — Slytherin 90</div></div>', xp: 80,
-          validator: (css) => normalizeCss(css).includes('.quidditch-pitch{position:relative') && normalizeCss(css).includes('.score-board{position:absolute') && hasDeclaration(css, 'z-index', '5')
+          validator: (css) => hasRuleDeclaration(css, '.quidditch-pitch', 'position', 'relative') && hasRuleDeclaration(css, '.score-board', 'position', 'absolute') && hasRuleDeclaration(css, '.score-board', 'z-index', '5')
         }
       },
       {
@@ -1238,37 +1271,39 @@
         recap: ['<code>transform</code> gộp nhiều hàm như <code>translate()</code>, <code>scale()</code>, <code>rotate()</code>; thứ tự hàm có thể thay đổi kết quả và <code>transform-origin</code> quyết định tâm biến đổi.', 'Transition cần trạng thái đầu và cuối; viết rõ <code>property</code>, <code>duration</code>, <code>timing-function</code>, <code>delay</code> thay vì <code>all</code> để kiểm soát hiệu ứng.', 'Animation gồm tên keyframes, thời lượng, hướng, số lần lặp và <code>fill-mode</code>; <code>forwards</code> giữ trạng thái cuối sau khi kết thúc.', 'Ưu tiên chuyển động <code>transform</code>/<code>opacity</code>; trong <code>prefers-reduced-motion</code> nên giảm hoặc bỏ chuyển động lớn, không chỉ rút ngắn thời lượng.'],
         pitfall: 'Animation chạy ngay khi tải có thể làm người dùng mất tập trung; hãy chỉ chạy khi cần, có điểm dừng và luôn cung cấp phiên bản giảm chuyển động.',
         theory: [
-          { title: 'Biến đổi không làm xáo luồng', html: '<p><code>transform</code> thay đổi hình học của phần tử mà không tính toán lại vị trí các hộp khác. <code>translate()</code> dịch chuyển, <code>scale()</code> phóng to, <code>rotate()</code> xoay, <code>skew()</code> nghiêng.</p>' },
-          { title: 'Transition cho thay đổi có điểm đến', html: '<p><code>transition: transform .4s ease;</code> làm thay đổi transform diễn ra trong 0,4 giây. Transition phù hợp với hover, focus hoặc thay đổi class; còn animation có thể tự chạy và lặp lại.</p>' },
-          { title: 'Kể chuyện bằng keyframes', html: '<p><code>@keyframes</code> định nghĩa các mốc 0%, 50%, 100%. Thuộc tính <code>animation</code> gắn tên, thời lượng, số lần lặp và hướng chạy. Luôn dùng <code>prefers-reduced-motion</code> để giảm chuyển động cho người cần.</p>' }
+          { title: '1. Biến đổi hình học không xáo trộn bố cục (Transform)', html: '<p><code>transform</code> chạy mượt trên GPU và không gây tính toán lại vị trí các hộp xung quanh:<br>• <code>translateY(-8px)</code>: Dịch chuyển theo trục dọc.<br>• <code>scale(1.08)</code>: Phóng to 8%.<br>• <code>rotate(15deg)</code>: Xoay theo độ.<br>Có thể ghép nhiều hàm trên cùng một dòng: <code>transform: translateY(-4px) scale(1.05);</code>.</p>' },
+          { title: '2. Transition cho tương tác có hai trạng thái', html: '<p><code>transition: transform 0.35s ease;</code> giúp sự thay đổi giữa trạng thái bình thường và <code>:hover</code>/<code>:focus</code> diễn ra uyển chuyển thay vì giật cục. Nên chỉ rõ tên thuộc tính (<code>transform</code>, <code>opacity</code>) thay vì dùng <code>all</code>.</p>' },
+          { title: '3. Kịch bản @keyframes & Trợ năng prefers-reduced-motion', html: '<p><code>@keyframes</code> định nghĩa các mốc <code>from</code> / <code>to</code> (hoặc <code>0%</code> / <code>50%</code> / <code>100%</code>). Sau đó dùng <code>animation: tenKichBan 1.8s infinite alternate;</code> để chạy lặp đảo chiều tự nhiên. Luôn kèm <code>@media (prefers-reduced-motion: reduce)</code> để tắt chuyển động cho người nhạy cảm.</p>' }
         ],
-        tags: [{ tag: '<div>', effect: 'Tạo phần tử chuyển động, ví dụ Thần Hộ Mệnh hoặc lá bài.' }, { tag: '<button>', effect: 'Nhận hover/focus để transition phản hồi.' }, { tag: '<style>', effect: 'Chứa định nghĩa @keyframes và quy tắc prefers-reduced-motion.' }],
-        properties: [{ name: 'transform', effect: 'Biến đổi hình học phần tử.' }, { name: 'transition', effect: 'Tạo chuyển tiếp giữa trạng thái.' }, { name: '@keyframes', effect: 'Định nghĩa các mốc của một hoạt ảnh.' }, { name: 'animation', effect: 'Gắn keyframes, thời lượng và kiểu lặp.' }],
+        tags: [{ tag: '<div>', effect: 'Khung chứa đối tượng chuyển động như Thần Hộ Mệnh hoặc quả cầu sáng.' }, { tag: '<button>', effect: 'Thẻ nhận tương tác hover/focus kích hoạt transition.' }, { tag: '<style>', effect: 'Nơi khai báo kịch bản @keyframes và @media (prefers-reduced-motion).' }],
+        properties: [{ name: 'transform', effect: 'Biến đổi hình học (translate, scale, rotate) tối ưu GPU.' }, { name: 'transition', effect: 'Làm mượt chuyển tiếp giữa hai trạng thái CSS.' }, { name: '@keyframes', effect: 'Khai báo các mốc thời gian của một hoạt ảnh.' }, { name: 'animation', effect: 'Gắn tên keyframes, thời lượng, số lần lặp (infinite) và hướng (alternate).' }],
         inspector: {
           filename: 'patronus.css',
           baseCss: '.patronus{display:grid;place-items:center;min-width:245px;min-height:160px;border:1px solid #4d6350;border-radius:12px;background:radial-gradient(circle,#22352a,#101912 70%);font-family:Georgia,serif}.patronus strong{font-size:2.6rem;color:#dcebdc;text-shadow:0 0 22px #a8cda9}.patronus span{margin-top:8px;color:#9eafa0}',
           targetHtml: '<div class="patronus"><strong>P</strong><span>Expecto Patronum</span></div>',
           lines: [
-            { code: '@keyframes patronusGlow {', desc: 'Bắt đầu định nghĩa kịch bản có tên patronusGlow.', apply: '@keyframes patronusGlow{from{transform:scale(.96);filter:brightness(.8)}to{transform:scale(1.08);filter:brightness(1.25)}}' },
-            { code: '  from { transform: scale(.96); }', desc: 'Mốc bắt đầu: hơi nhỏ hơn và ánh sáng dịu.', apply: '' },
-            { code: '  to { transform: scale(1.08); }', desc: 'Mốc kết thúc: lớn hơn 8%, tạo cảm giác lan tỏa.', apply: '' },
+            { code: '@keyframes patronusGlow {', desc: 'Định nghĩa kịch bản hoạt ảnh mang tên patronusGlow.', diff: 'Khai báo tên kịch bản @keyframes', apply: '@keyframes patronusGlow{from{transform:scale(.96);filter:brightness(.8)}to{transform:scale(1.08);filter:brightness(1.25)}}' },
+            { code: '  from { transform: scale(.96); }', desc: 'Mốc 0% (bắt đầu): Hơi thu nhỏ 96% và ánh sáng dịu.', diff: 'Thiết lập mốc đầu (96%)', apply: '' },
+            { code: '  to { transform: scale(1.08); }', desc: 'Mốc 100% (kết thúc): Phóng to 108% và bừng sáng.', diff: 'Thiết lập mốc cuối (108%)', apply: '' },
             { code: '}', desc: 'Đóng định nghĩa keyframes.', apply: '' },
             { code: '.patronus {', desc: 'Chọn vùng chứa Thần Hộ Mệnh.', apply: '' },
-            { code: '  animation: patronusGlow 1.8s', desc: 'Gắn kịch bản, mỗi lượt kéo dài 1,8 giây.', apply: '.patronus{animation:patronusGlow 1.8s ease-in-out infinite alternate;}' },
-            { code: '              infinite alternate;', desc: 'Lặp vô hạn và đảo hướng sau mỗi lượt để chuyển động tự nhiên.', apply: '' },
+            { code: '  animation: patronusGlow 1.8s', desc: 'Gắn kịch bản patronusGlow chạy trong 1,8 giây.', diff: 'Bắt đầu chạy hoạt ảnh 1.8 giây', apply: '.patronus{animation:patronusGlow 1.8s ease-in-out;}' },
+            { code: '              infinite alternate;', desc: 'Lặp vô tận (infinite) và đảo ngược mượt mà (alternate) như nhịp thở.', diff: 'Chạy lặp tuần hoàn liên tục', apply: '.patronus{animation:patronusGlow 1.8s ease-in-out infinite alternate;}' },
             { code: '}', desc: 'Đóng quy tắc animation.', apply: '' }
           ]
         },
         exercise: {
           title: 'Bài tập 8 · Ánh sáng thở', brief: 'Tạo keyframes glow từ opacity .6 đến 1 rồi gắn vào .glow-orb.', requirements: ['@keyframes glow', 'opacity: 0.6', 'opacity: 1', 'animation: glow 2s infinite alternate'],
+          theoryNote: 'Điền giá trị <code>0.6</code> vào mốc <code>from</code> của <code>@keyframes glow</code>, sau đó gắn <code>animation: glow 2s infinite alternate;</code> vào <code>.glow-orb</code> để quả cầu sáng thở nhịp nhàng.',
           starter: '@keyframes glow {\n  from { opacity: ____; }\n  to { opacity: 1; }\n}\n.glow-orb {\n  animation: ____;\n}',
-          hint: 'Điền from opacity: 0.6 và animation: glow 2s infinite alternate.',
+          hint: 'Điền from { opacity: 0.6; } và animation: glow 2s infinite alternate;',
           baseCss: '.glow-orb{display:grid;place-items:center;width:150px;height:150px;border:1px solid #8da48e;border-radius:50%;background:radial-gradient(circle,#dcebdc,#59725e 45%,#18271e 70%);font-family:Georgia,serif;color:#fff}',
           previewHtml: '<div class="glow-orb">Lumos</div>', xp: 40,
           validator: (css) => normalizeCss(css).includes('@keyframesglow{') && hasDeclaration(css, 'opacity', '0.6') && hasDeclaration(css, 'opacity', '1') && hasDeclaration(css, 'animation', 'glow2sinfinitealternate')
         },
         project: {
           title: 'Dự án 8 · Thần Hộ Mệnh bay lên', brief: 'Tạo chuyển động translateY kết hợp opacity, lặp vô hạn và có hiệu ứng giảm chuyển động.', requirements: ['@keyframes patronusFloat', 'transform: translateY(', 'animation: patronusFloat', 'prefers-reduced-motion'],
+          theoryNote: 'Gắn <code>animation: patronusFloat 3s ease-in-out infinite alternate;</code> vào <code>.patronus-stag</code>, đồng thời giữ nguyên khối <code>@media (prefers-reduced-motion: reduce)</code> ở dưới để bảo vệ người dùng nhạy cảm chuyển động.',
           starter: '@keyframes patronusFloat {\n  from { transform: translateY(8px); opacity: .6; }\n  to { transform: translateY(-8px); opacity: 1; }\n}\n.patronus-stag {\n  /* Gắn animation */\n}\n@media (prefers-reduced-motion: reduce) {\n  .patronus-stag { animation: none; }\n}',
           hint: 'Thêm animation: patronusFloat 3s ease-in-out infinite alternate; vào .patronus-stag.',
           baseCss: '.patronus-stag{display:grid;place-items:center;width:240px;height:180px;border:1px solid #6d826e;border-radius:16px;background:radial-gradient(circle,#dcebdc,#4e6955 35%,#111b14 72%);font-family:Georgia,serif;font-size:2.5rem;color:#eef8ee;text-shadow:0 0 24px #b9d8ba}',
@@ -1326,6 +1361,7 @@
     }
 
     function switchView(view) {
+      if (view !== 'lesson') stopAllAutoplay();
       currentView = view;
       document.querySelectorAll('.view').forEach((element) => { element.hidden = element.id !== `view-${view}`; });
       document.querySelectorAll('[data-nav]').forEach((button) => button.classList.toggle('active', button.dataset.nav === view));
@@ -1387,7 +1423,29 @@
       }).join('');
     }
 
+    let inspectorAutoTimer = null;
+    const taskAutoTimers = { exercise: null, project: null };
+    function stopAllAutoplay() {
+      clearInterval(inspectorAutoTimer);
+      inspectorAutoTimer = null;
+      const inspBtn = document.getElementById('btn-autoplay-inspector');
+      if (inspBtn) {
+        inspBtn.classList.remove('playing');
+        inspBtn.innerHTML = `${icon('play')}Chạy tự động từng dòng`;
+      }
+      ['exercise', 'project'].forEach((t) => {
+        clearInterval(taskAutoTimers[t]);
+        taskAutoTimers[t] = null;
+        const btn = document.getElementById(`btn-autoplay-${t}`);
+        if (btn) {
+          btn.classList.remove('playing');
+          btn.innerHTML = `${icon('play')}Chạy tự động`;
+        }
+      });
+    }
+
     function renderLesson(chapter) {
+      stopAllAutoplay();
       currentChapterId = chapter.id;
       state.currentChapter = chapter.id;
       saveState();
@@ -1399,7 +1457,7 @@
       const nextUnlocked = following && following.id <= state.unlocked;
       document.getElementById('view-lesson').innerHTML = `
         <div class="lesson-breadcrumb"><div class="breadcrumb-left"><button data-action="view" data-view="home">${icon('arrow-left')}Thư viện chương</button><span>/</span><span>Chương ${chapter.id} · ${chapter.location}</span></div><div class="lesson-nav"><button class="button button-ghost button-small" data-action="step" data-step="-1" ${previous && previous.id <= state.unlocked ? '' : 'disabled'}>${icon('arrow-left')}Chương trước</button><button class="button button-ghost button-small" data-action="step" data-step="1" ${nextUnlocked ? '' : 'disabled'}>Chương sau${icon('arrow-right')}</button></div></div>
-        <div class="lesson-layout"><aside class="lesson-sidebar"><h2 class="sidebar-title">Mục lục bài giảng</h2><nav class="sidebar-nav"><a href="#chapter-goals">Mục tiêu chương</a><a href="#chapter-inspector">Bàn soi từng dòng code</a><a href="#chapter-theory">Lý thuyết tổng kết</a><a href="#chapter-exercise">Bài tập luyện tập</a><a href="#chapter-project">Dự án mở khóa</a></nav><div class="sidebar-progress"><div class="sidebar-progress-label"><span>Tiến độ chương</span><span id="sidebar-progress-text">${Number(exerciseDone) + Number(projectDone)} / 2</span></div><div class="mini-progress"><span id="sidebar-progress-bar" style="width:${(Number(exerciseDone) + Number(projectDone)) * 50}%"></span></div><div class="sidebar-task ${exerciseDone ? 'done' : ''}" id="sidebar-exercise">${icon(exerciseDone ? 'check' : 'target')}Bài tập luyện tập</div><div class="sidebar-task ${projectDone ? 'done' : ''}" id="sidebar-project">${icon(projectDone ? 'check' : 'code')}Dự án cuối chương</div></div></aside>
+        <div class="lesson-layout"><aside class="lesson-sidebar"><h2 class="sidebar-title">Mục lục bài giảng</h2><nav class="sidebar-nav"><a href="#chapter-goals">Mục tiêu chương</a><a href="#chapter-inspector">Bàn soi từng dòng code</a><a href="#chapter-theory">Lý thuyết chi tiết</a><a href="#chapter-exercise">Bài tập luyện tập</a><a href="#chapter-project">Dự án mở khóa</a></nav><div class="sidebar-progress"><div class="sidebar-progress-label"><span>Tiến độ chương</span><span id="sidebar-progress-text">${Number(exerciseDone) + Number(projectDone)} / 2</span></div><div class="mini-progress"><span id="sidebar-progress-bar" style="width:${(Number(exerciseDone) + Number(projectDone)) * 50}%"></span></div><div class="sidebar-task ${exerciseDone ? 'done' : ''}" id="sidebar-exercise">${icon(exerciseDone ? 'check' : 'target')}Bài tập luyện tập</div><div class="sidebar-task ${projectDone ? 'done' : ''}" id="sidebar-project">${icon(projectDone ? 'check' : 'code')}Dự án cuối chương</div></div></aside>
           <article class="lesson-article">
             <header class="lesson-hero"><div class="lesson-hero-art" style="${chapterArt(chapter)}"></div><div class="lesson-hero-copy"><div class="eyebrow">Chương ${chapter.id} · ${chapter.location}</div><h1>${chapter.title}</h1><p>${chapter.subtitle}</p><div class="lesson-meta-row"><span>${icon('clock')}${chapter.time} phút đọc</span><span>${icon('spark')}120 EXP</span><span>${icon('book')}${chapter.recap.length} ý tưởng then chốt</span><span>${icon('code')}1 bài tập + 1 dự án</span></div></div></header>
             <section class="lesson-block objectives-block" id="chapter-goals"><div class="block-kicker">Đích đến của hành trình</div><h2>Mục tiêu cần đạt trong chương này</h2><ul class="objective-list">${chapter.objectives.map((objective) => `<li>${icon('target')}<span>${objective}</span></li>`).join('')}</ul></section>
@@ -1417,7 +1475,7 @@
     }
 
     function renderTheorySummary(chapter) {
-      return `<section class="lesson-block" id="chapter-theory"><div class="block-kicker">Sổ tay phù thủy</div><h2>Lý thuyết cần nhớ trước khi thực hành</h2><p>Sau khi quan sát từng dòng code, hãy chốt lại bốn ý tưởng dưới đây. Phần chi tiết về thẻ HTML và thuộc tính được gọn bên dưới để bạn tra cứu khi cần.</p><div class="recap-grid">${chapter.recap.map((item, index) => `<div class="recap-item"><span class="recap-number">${index + 1}</span><span>${item}</span></div>`).join('')}</div><div class="pitfall-note"><strong>Lỗi thường gặp:</strong> ${chapter.pitfall}</div><details class="theory-details"><summary>Xem đầy đủ lý thuyết, tác dụng thẻ HTML và thuộc tính CSS</summary>${chapter.theory.map((section) => `<div class="theory-section"><h3>${section.title}</h3>${section.html}</div>`).join('')}<div class="reference-title">${icon('book')}Thẻ HTML xuất hiện trong bài</div><table class="reference-table"><thead><tr><th>Thẻ</th><th>Tác dụng</th></tr></thead><tbody>${chapter.tags.map((item) => `<tr><td><code>${escapeHtml(item.tag)}</code></td><td>${item.effect}</td></tr>`).join('')}</tbody></table><div class="reference-title">${icon('code')}Thuộc tính CSS cần nhớ</div><table class="reference-table"><thead><tr><th>Thuộc tính</th><th>Tác dụng</th></tr></thead><tbody>${chapter.properties.map((item) => `<tr><td><code>${escapeHtml(item.name)}</code></td><td>${item.effect}</td></tr>`).join('')}</tbody></table></details></section>`;
+      return `<section class="lesson-block" id="chapter-theory"><div class="block-kicker">Sổ tay phù thủy</div><h2>Lý thuyết chi tiết & Tác dụng thẻ</h2><p>Nắm vững bản chất từng khái niệm, thẻ HTML và thuộc tính CSS trước khi bước vào phần thực hành.</p><div class="recap-grid">${chapter.recap.map((item, index) => `<div class="recap-item"><span class="recap-number">${index + 1}</span><span>${item}</span></div>`).join('')}</div><div class="pitfall-note"><strong>Lỗi thường gặp:</strong> ${chapter.pitfall}</div><details class="theory-details" open><summary>Thu gọn / Mở rộng lý thuyết chi tiết, tác dụng thẻ HTML và thuộc tính CSS</summary>${chapter.theory.map((section) => `<div class="theory-section"><h3>${section.title}</h3>${section.html}</div>`).join('')}<div class="reference-title">${icon('book')}Thẻ HTML xuất hiện trong bài</div><table class="reference-table"><thead><tr><th>Thẻ</th><th>Tác dụng</th></tr></thead><tbody>${chapter.tags.map((item) => `<tr><td><code>${escapeHtml(item.tag)}</code></td><td>${item.effect}</td></tr>`).join('')}</tbody></table><div class="reference-title">${icon('code')}Thuộc tính CSS cần nhớ</div><table class="reference-table"><thead><tr><th>Thuộc tính</th><th>Tác dụng</th></tr></thead><tbody>${chapter.properties.map((item) => `<tr><td><code>${escapeHtml(item.name)}</code></td><td>${item.effect}</td></tr>`).join('')}</tbody></table></details></section>`;
     }
 
     function colorizeValue(value) {
@@ -1455,13 +1513,13 @@
     }
 
     function renderInspector(chapter) {
-      return `<section class="lesson-block" id="chapter-inspector"><div class="block-kicker">Học bằng quan sát</div><h2>Bàn soi phép thuật từng dòng code</h2><p>Di chuột, chạm hoặc dùng phím Tab để chọn từng dòng. Mỗi dòng có màu nhận diện riêng; phần bên phải sẽ áp dụng dần các khai báo và giải thích đúng tác dụng của dòng đang xem.</p><div class="inspector-grid"><div class="code-window"><div class="window-bar"><span class="window-dots"><i></i><i></i><i></i></span><strong>${chapter.inspector.filename}</strong><span id="inspector-counter">0 / ${chapter.inspector.lines.length}</span></div><div class="code-lines" id="inspector-lines">${chapter.inspector.lines.map((line, index) => { const formatted = formatCodeLine(line.code); return `<button class="code-line" data-line="${index}" style="--line-accent:${formatted.tone}" aria-label="Xem tác dụng dòng ${index + 1}"><span class="line-number">${index + 1}</span><code>${formatted.html}</code></button>`; }).join('')}</div></div><div class="preview-window"><div class="window-bar"><strong>Kết quả trực tiếp</strong><span>Vùng xem an toàn</span></div><iframe class="preview-frame" id="inspector-frame" title="Kết quả CSS của dòng code đang chọn" sandbox=""></iframe><div class="line-explanation" id="inspector-explanation">${icon('eye')}<span>Chọn một dòng code để bắt đầu soi tác dụng.</span></div></div></div><div class="inspector-help"><span>${icon('code')}Mã được áp dụng dần, không chỉ đổi màu viền.</span><button class="button button-ghost button-small" data-action="inspect-all">Xem toàn bộ hiệu ứng${icon('arrow-right')}</button></div></section>`;
+      return `<section class="lesson-block" id="chapter-inspector"><div class="block-kicker">Học bằng quan sát</div><h2>Bàn soi phép thuật từng dòng code</h2><p>Di chuột, chạm hoặc nhấn <strong>Chạy tự động</strong> để xem từng dòng code biến đổi giao diện theo thời gian thực. Phần bên phải sẽ áp dụng dần các khai báo và chỉ rõ sự thay đổi của dòng đang xem.</p><div class="inspector-grid"><div class="code-window"><div class="window-bar"><span class="window-dots"><i></i><i></i><i></i></span><strong>${chapter.inspector.filename}</strong><span id="inspector-counter">0 / ${chapter.inspector.lines.length}</span></div><div class="code-lines" id="inspector-lines">${chapter.inspector.lines.map((line, index) => { const formatted = formatCodeLine(line.code); return `<button class="code-line" data-line="${index}" style="--line-accent:${formatted.tone}" aria-label="Xem tác dụng dòng ${index + 1}"><span class="line-number">${index + 1}</span><code>${formatted.html}</code></button>`; }).join('')}</div></div><div class="preview-window"><div class="window-bar"><strong>Kết quả trực tiếp</strong><span>Vùng xem an toàn</span></div><iframe class="preview-frame" id="inspector-frame" title="Kết quả CSS của dòng code đang chọn" sandbox=""></iframe><div class="line-explanation" id="inspector-explanation"><div class="line-explanation-main">${icon('eye')}<span>Chọn một dòng code hoặc bấm Chạy tự động để quan sát tác dụng.</span></div></div></div></div><div class="inspector-help"><span>${icon('code')}Mã được áp dụng tích lũy từ dòng 1 đến dòng đang chọn.</span><div class="inspector-help-actions"><button class="button button-ghost button-small autoplay-btn" id="btn-autoplay-inspector" data-action="autoplay-inspector">${icon('play')}Chạy tự động từng dòng</button><button class="button button-ghost button-small" data-action="inspect-all">Xem toàn bộ hiệu ứng${icon('arrow-right')}</button></div></div></section>`;
     }
 
     function previewDocument(html, baseCss, userCss = '') {
       const safeCss = `${baseCss}\n${userCss}`.replace(/</g, '\\3c ');
       // Không đóng thẻ body trong chuỗi để Live Server không chèn mã vào đây.
-      return `<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0d1711;color:#eee8da;font-family:system-ui,sans-serif}body{min-height:100vh;display:grid;place-items:center;padding:24px;overflow:auto}button,a{font:inherit}${safeCss}</style></head><body>${html}`;
+      return `<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0d1711;color:#eee8da;font-family:system-ui,sans-serif}body{min-height:100vh;display:grid;place-items:center;padding:24px;overflow:auto}button,a{font:inherit}@keyframes _fxPulse{0%{box-shadow:0 0 0 3px rgba(234,217,173,0.75)}100%{box-shadow:0 0 0 0 rgba(234,217,173,0)}}body>*{transition:all .28s ease;animation:_fxPulse .55s ease-out}${safeCss}</style></head><body>${html}`;
     }
 
     function initializeInspector(chapter) {
@@ -1469,33 +1527,68 @@
       const explanation = document.getElementById('inspector-explanation');
       const counter = document.getElementById('inspector-counter');
       frame.srcdoc = previewDocument(chapter.inspector.targetHtml, chapter.inspector.baseCss);
+      let currentLine = -1;
       document.querySelectorAll('#inspector-lines .code-line').forEach((button) => {
-        button.addEventListener('mouseenter', () => inspectLine(Number(button.dataset.line)));
+        button.addEventListener('mouseenter', () => { stopInspectorAuto(); inspectLine(Number(button.dataset.line)); });
         button.addEventListener('focus', () => inspectLine(Number(button.dataset.line)));
-        button.addEventListener('click', () => inspectLine(Number(button.dataset.line)));
+        button.addEventListener('click', () => { stopInspectorAuto(); inspectLine(Number(button.dataset.line)); });
       });
+      function stopInspectorAuto() {
+        if (inspectorAutoTimer) {
+          clearInterval(inspectorAutoTimer);
+          inspectorAutoTimer = null;
+          const btn = document.getElementById('btn-autoplay-inspector');
+          if (btn) {
+            btn.classList.remove('playing');
+            btn.innerHTML = `${icon('play')}Chạy tự động từng dòng`;
+          }
+        }
+      }
       function inspectLine(index) {
+        currentLine = index;
         const lines = chapter.inspector.lines;
         const selected = lines[index];
         const css = lines.slice(0, index + 1).map((line) => line.apply).filter(Boolean).join('\n');
         frame.srcdoc = previewDocument(chapter.inspector.targetHtml, chapter.inspector.baseCss, css);
         document.querySelectorAll('#inspector-lines .code-line').forEach((line) => line.classList.toggle('active', Number(line.dataset.line) === index));
         counter.textContent = `${index + 1} / ${lines.length}`;
-        explanation.innerHTML = `${icon('spark')}<span><strong>Dòng ${index + 1}:</strong> ${escapeHtml(selected.desc)}</span>`;
+        const diffHtml = selected.diff ? `<div class="line-diff-pill">${icon('spark')}<span>Thay đổi: ${escapeHtml(selected.diff)}</span></div>` : '';
+        explanation.innerHTML = `<div class="line-explanation-main">${icon('spark')}<span><strong>Dòng ${index + 1}:</strong> ${escapeHtml(selected.desc)}</span></div>${diffHtml}`;
         const key = `${chapter.id}-${index}`;
         if (!state.inspected.includes(key)) {
           state.inspected.push(key);
           saveState();
         }
       }
+      function toggleInspectorAuto() {
+        const btn = document.getElementById('btn-autoplay-inspector');
+        if (inspectorAutoTimer) {
+          stopInspectorAuto();
+          return;
+        }
+        btn.classList.add('playing');
+        btn.innerHTML = `${icon('pause')}Tạm dừng chạy tự động`;
+        let nextIdx = currentLine >= chapter.inspector.lines.length - 1 ? 0 : currentLine + 1;
+        inspectLine(nextIdx);
+        inspectorAutoTimer = setInterval(() => {
+          nextIdx++;
+          if (nextIdx >= chapter.inspector.lines.length) {
+            stopInspectorAuto();
+            return;
+          }
+          inspectLine(nextIdx);
+        }, 1700);
+      }
       window.__inspectChapterLine = inspectLine;
+      window.__toggleInspectorAuto = toggleInspectorAuto;
     }
 
     function renderTask(chapter, type) {
       const task = chapter[type];
       const done = Boolean(state.tasks[`${chapter.id}-${type}`]);
       const label = type === 'exercise' ? 'Luyện thần chú' : 'Dự án mở khóa';
-      return `<section class="lesson-block" id="chapter-${type}"><div class="block-kicker">${label}</div><h2>${type === 'exercise' ? 'Bài tập thực hành' : 'Dự án cuối chương'}</h2><div class="task-card ${done ? 'completed' : ''}" id="task-${type}"><div class="task-heading"><div><span class="block-kicker">${label}</span><h3>${task.title}</h3><p>${task.brief}</p></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="task-xp">${icon('spark')}+${task.xp} EXP</span><span class="task-status ${done ? 'done' : ''}">${icon(done ? 'check' : 'clock')}${done ? 'Đã hoàn thành' : 'Chưa hoàn thành'}</span></div></div><ul class="requirements">${task.requirements.map((requirement) => `<li>${requirement}</li>`).join('')}</ul><div class="editor-grid"><div class="editor-window"><div class="window-bar"><strong>${type === 'exercise' ? 'practice' : 'project'}-${chapter.id}.css</strong><span>CSS</span></div><div class="editor-body"><div class="editor-gutter" id="gutter-${type}">1</div><textarea class="code-input" id="input-${type}" spellcheck="false" aria-label="Trình soạn thảo ${task.title}"></textarea></div></div><div class="task-preview"><div class="window-bar"><strong>Kết quả trực tiếp</strong><span>${label}</span></div><iframe class="preview-frame" id="frame-${type}" title="Kết quả ${task.title}" sandbox=""></iframe><div class="editor-line-info" id="line-info-${type}">Rê chuột trên một dòng để xem tác dụng từng phần.</div></div></div><div class="task-actions"><div class="task-actions-left"><button class="button button-ghost button-small" data-action="hint" data-task="${type}">${icon('hint')}Gợi ý</button><button class="button button-ghost button-small" data-action="reset-task" data-task="${type}">${icon('reset')}Khôi phục</button></div><button class="button button-primary" data-action="verify" data-task="${type}">${icon('check')}${done ? 'Kiểm tra lại' : 'Kiểm định bùa chú'}</button></div><div class="hint-box" id="hint-${type}" hidden>${task.hint}</div><div class="task-feedback" id="feedback-${type}" role="status" aria-live="polite" hidden></div></div></section>`;
+      const theoryHtml = task.theoryNote ? `<div class="task-theory-box"><strong>Lý thuyết áp dụng:</strong> ${task.theoryNote}</div>` : '';
+      return `<section class="lesson-block" id="chapter-${type}"><div class="block-kicker">${label}</div><h2>${type === 'exercise' ? 'Bài tập thực hành' : 'Dự án cuối chương'}</h2><div class="task-card ${done ? 'completed' : ''}" id="task-${type}"><div class="task-heading"><div><span class="block-kicker">${label}</span><h3>${task.title}</h3><p>${task.brief}</p></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="task-xp">${icon('spark')}+${task.xp} EXP</span><span class="task-status ${done ? 'done' : ''}">${icon(done ? 'check' : 'clock')}${done ? 'Đã hoàn thành' : 'Chưa hoàn thành'}</span></div></div>${theoryHtml}<ul class="requirements">${task.requirements.map((requirement) => `<li>${requirement}</li>`).join('')}</ul><div class="editor-grid"><div class="editor-window"><div class="window-bar"><strong>${type === 'exercise' ? 'practice' : 'project'}-${chapter.id}.css</strong><span>CSS</span></div><div class="editor-body"><div class="editor-line-highlight" id="highlight-${type}"></div><div class="editor-gutter" id="gutter-${type}">1</div><textarea class="code-input" id="input-${type}" spellcheck="false" aria-label="Trình soạn thảo ${task.title}"></textarea></div></div><div class="task-preview"><div class="window-bar"><strong>Kết quả trực tiếp</strong><span>${label}</span></div><iframe class="preview-frame" id="frame-${type}" title="Kết quả ${task.title}" sandbox=""></iframe><div class="editor-line-info" id="line-info-${type}">Rê chuột hoặc bấm Chạy tự động để quan sát tác dụng từng dòng code.</div></div></div><div class="task-actions"><div class="task-actions-left"><button class="button button-ghost button-small autoplay-btn" id="btn-autoplay-${type}" data-action="autoplay-task" data-task="${type}">${icon('play')}Chạy tự động</button><button class="button button-ghost button-small" data-action="hint" data-task="${type}">${icon('hint')}Gợi ý</button><button class="button button-ghost button-small" data-action="reset-task" data-task="${type}">${icon('reset')}Khôi phục</button></div><button class="button button-primary" data-action="verify" data-task="${type}">${icon('check')}${done ? 'Kiểm tra lại' : 'Kiểm định bùa chú'}</button></div><div class="hint-box" id="hint-${type}" hidden>${task.hint}</div><div class="task-feedback" id="feedback-${type}" role="status" aria-live="polite" hidden></div></div></section>`;
     }
 
     function balanceCss(css) {
@@ -1505,27 +1598,31 @@
     }
 
     function describeLine(line) {
-      const match = line.trim().match(/^([a-zA-Z-]+)\s*:\s*(.+?);?$/);
+      const trimmed = line.trim();
+      if (!trimmed) return 'Dòng trống ngăn cách cho mã dễ đọc.';
+      if (trimmed.startsWith('/*')) return 'Dòng chú thích (comment) giải thích mã, trình duyệt sẽ bỏ qua.';
+      const match = trimmed.match(/^([a-zA-Z-]+)\s*:\s*(.+?);?$/);
       if (!match) {
-        if (line.includes('@keyframes') || line.includes('{') || line.includes('}')) return 'Dòng cấu trúc mở khối, đóng khối hoặc định nghĩa kịch bản hoạt ảnh.';
+        if (trimmed.includes('@keyframes') || trimmed.includes('{') || trimmed.includes('}')) return 'Dòng cấu trúc mở khối, đóng khối hoặc định nghĩa kịch bản hoạt ảnh.';
         return 'Dòng này đang được áp dụng vào vùng kết quả bên phải.';
       }
       const property = match[1].toLowerCase();
       const value = match[2].replace(/;$/, '').trim();
       const descriptions = {
         color: 'Đổi màu chữ của phần tử.', 'background-color': 'Đổi màu nền.', background: 'Đổi lớp nền của phần tử.',
-        border: 'Thêm hoặc thay đổi khung viền.', 'border-radius': 'Bo các góc của hộp.', padding: 'Tạo khoảng đệm bên trong viền.',
+        border: 'Thêm hoặc thay đổi khung viền.', 'border-color': 'Đổi màu đường viền của hộp.', 'border-radius': 'Bo các góc của hộp.', padding: 'Tạo khoảng đệm bên trong viền.',
         margin: 'Tạo khoảng cách bên ngoài hộp.', width: 'Đặt chiều rộng.', 'max-width': 'Giới hạn chiều rộng tối đa.',
         'box-sizing': 'Thay đổi cách tính kích thước tổng.', opacity: 'Điều chỉnh độ mờ của toàn bộ phần tử.',
         'box-shadow': 'Thêm bóng đổ tạo chiều sâu.', display: 'Thay đổi kiểu hiển thị và bố cục.',
         'justify-content': 'Phân bổ các item trên trục chính.', 'align-items': 'Căn các item trên trục phụ.',
         gap: 'Tạo khoảng cách giữa các item.', 'grid-template-columns': 'Định nghĩa các cột của lưới.',
-        'grid-template-areas': 'Vẽ vùng bố cục bằng tên.', position: 'Chọn phương thức định vị phần tử.',
+        'grid-template-areas': 'Vẽ vùng bố cục bằng tên.', 'grid-area': 'Đặt phần tử vào vùng tên tương ứng.', position: 'Chọn phương thức định vị phần tử.',
         top: 'Đặt khoảng cách từ mép trên.', right: 'Đặt khoảng cách từ mép phải.', 'z-index': 'Thay đổi thứ tự lớp xếp chồng.',
         transform: 'Biến đổi hình học phần tử.', animation: 'Gắn một hoạt ảnh đã định nghĩa.',
-        transition: 'Tạo chuyển tiếp giữa các trạng thái.', outline: 'Hiển thị đường viền ngoài phần tử, thường dùng cho focus.'
+        transition: 'Tạo chuyển tiếp giữa các trạng thái.', outline: 'Hiển thị đường viền ngoài phần tử, thường dùng cho focus.',
+        'text-align': 'Căn lề ngang cho văn bản bên trong.'
       };
-      return `${property} đang đặt giá trị ${value}. ${descriptions[property] || 'Thuộc tính này định hình phần tử trong kết quả.'}`;
+      return `<strong>${escapeHtml(property)}: ${escapeHtml(value)}</strong> — ${descriptions[property] || 'Thuộc tính này định hình phần tử trong kết quả.'}`;
     }
 
     function initializeTask(chapter, type) {
@@ -1533,6 +1630,7 @@
       const input = document.getElementById(`input-${type}`);
       const frame = document.getElementById(`frame-${type}`);
       const gutter = document.getElementById(`gutter-${type}`);
+      const highlightEl = document.getElementById(`highlight-${type}`);
       const lineInfo = document.getElementById(`line-info-${type}`);
       const draftKey = `${chapter.id}-${type}`;
       let lastPreviewLine = null;
@@ -1543,40 +1641,103 @@
         gutter.textContent = Array.from({ length: lines }, (_, index) => index + 1).join('\n');
         gutter.scrollTop = input.scrollTop;
       };
+      const getLineIndexFromEvent = (event) => {
+        const style = getComputedStyle(input);
+        const bounds = input.getBoundingClientRect();
+        const lineHeight = parseFloat(style.lineHeight);
+        const paddingTop = parseFloat(style.paddingTop) || 0;
+        const y = event.clientY - bounds.top - paddingTop + input.scrollTop;
+        const total = input.value.split('\n').length;
+        return Math.max(0, Math.min(total - 1, Math.floor(y / lineHeight)));
+      };
+      const updateHighlightBar = (lineIndex) => {
+        if (lineIndex === null) {
+          highlightEl.style.opacity = '0';
+          return;
+        }
+        const style = getComputedStyle(input);
+        const lineHeight = parseFloat(style.lineHeight);
+        const paddingTop = parseFloat(style.paddingTop) || 0;
+        const topPos = paddingTop + lineIndex * lineHeight - input.scrollTop;
+        highlightEl.style.height = `${lineHeight}px`;
+        highlightEl.style.top = `${topPos}px`;
+        highlightEl.style.opacity = (topPos >= 0 && topPos < input.clientHeight - 4) ? '1' : '0';
+      };
+      const stopTaskAuto = () => {
+        if (taskAutoTimers[type]) {
+          clearInterval(taskAutoTimers[type]);
+          taskAutoTimers[type] = null;
+          const btn = document.getElementById(`btn-autoplay-${type}`);
+          if (btn) {
+            btn.classList.remove('playing');
+            btn.innerHTML = `${icon('play')}Chạy tự động`;
+          }
+        }
+      };
       const applyPreview = (lineIndex = null) => {
         const fullCode = input.value;
         const code = lineIndex === null ? fullCode : balanceCss(fullCode.split('\n').slice(0, lineIndex + 1).join('\n'));
         frame.srcdoc = previewDocument(task.previewHtml, task.baseCss, code);
+        updateHighlightBar(lineIndex);
         if (lineIndex !== null) {
           const line = fullCode.split('\n')[lineIndex] || '';
-          lineInfo.textContent = `Dòng ${lineIndex + 1}: ${describeLine(line)}`;
+          lineInfo.innerHTML = `<strong>Dòng ${lineIndex + 1}:</strong> ${describeLine(line)}`;
         } else {
-          lineInfo.textContent = 'Rê chuột trên một dòng để xem tác dụng từng phần.';
+          lineInfo.textContent = 'Rê chuột hoặc bấm Chạy tự động để quan sát tác dụng từng dòng code.';
         }
       };
+      const toggleTaskAuto = () => {
+        const btn = document.getElementById(`btn-autoplay-${type}`);
+        if (taskAutoTimers[type]) {
+          stopTaskAuto();
+          applyPreview();
+          return;
+        }
+        const totalLines = input.value.split('\n').length;
+        let idx = 0;
+        btn.classList.add('playing');
+        btn.innerHTML = `${icon('pause')}Tạm dừng`;
+        applyPreview(idx);
+        taskAutoTimers[type] = setInterval(() => {
+          idx++;
+          if (idx >= totalLines) {
+            stopTaskAuto();
+            applyPreview();
+            return;
+          }
+          applyPreview(idx);
+        }, 1450);
+      };
       input.addEventListener('input', () => {
+        stopTaskAuto();
         state.drafts[draftKey] = input.value;
         saveState();
         syncGutter();
         clearTimeout(previewTimer);
         previewTimer = setTimeout(() => applyPreview(), 120);
       });
-      input.addEventListener('scroll', () => { gutter.scrollTop = input.scrollTop; });
+      input.addEventListener('scroll', () => {
+        gutter.scrollTop = input.scrollTop;
+        if (lastPreviewLine !== null) updateHighlightBar(lastPreviewLine);
+      });
       input.addEventListener('click', (event) => {
-        const bounds = input.getBoundingClientRect();
-        const lineHeight = parseFloat(getComputedStyle(input).lineHeight);
-        const index = Math.max(0, Math.min(input.value.split('\n').length - 1, Math.floor((event.clientY - bounds.top + input.scrollTop) / lineHeight)));
+        stopTaskAuto();
+        const index = getLineIndexFromEvent(event);
+        lastPreviewLine = index;
         applyPreview(index);
       });
       input.addEventListener('mousemove', (event) => {
-        const bounds = input.getBoundingClientRect();
-        const lineHeight = parseFloat(getComputedStyle(input).lineHeight);
-        const index = Math.max(0, Math.min(input.value.split('\n').length - 1, Math.floor((event.clientY - bounds.top + input.scrollTop) / lineHeight)));
+        if (taskAutoTimers[type]) return;
+        const index = getLineIndexFromEvent(event);
         if (index === lastPreviewLine) return;
         lastPreviewLine = index;
         applyPreview(index);
       });
-      input.addEventListener('mouseleave', () => applyPreview());
+      input.addEventListener('mouseleave', () => {
+        if (taskAutoTimers[type]) return;
+        lastPreviewLine = null;
+        applyPreview();
+      });
       input.addEventListener('keydown', (event) => {
         if (event.key === 'Tab') {
           event.preventDefault();
@@ -1589,6 +1750,7 @@
       syncGutter();
       applyPreview();
       window[`__applyPreview_${type}`] = applyPreview;
+      window[`__toggleTaskAuto_${type}`] = toggleTaskAuto;
     }
 
     function verifyTask(chapter, type) {
@@ -1794,7 +1956,15 @@
       if (action === 'focus') toggleFocus();
       if (action === 'music') MusicPlayer.toggle();
       if (action === 'close-toast') document.getElementById('toast').classList.remove('visible');
-      if (action === 'inspect-all' && window.__inspectChapterLine) window.__inspectChapterLine(chapters[currentChapterId - 1].inspector.lines.length - 1);
+      if (action === 'autoplay-inspector' && window.__toggleInspectorAuto) window.__toggleInspectorAuto();
+      if (action === 'inspect-all' && window.__inspectChapterLine) {
+        if (inspectorAutoTimer) window.__toggleInspectorAuto();
+        window.__inspectChapterLine(chapters[currentChapterId - 1].inspector.lines.length - 1);
+      }
+      if (action === 'autoplay-task') {
+        const type = button.dataset.task;
+        if (window[`__toggleTaskAuto_${type}`]) window[`__toggleTaskAuto_${type}`]();
+      }
       if (['verify', 'hint', 'reset-task'].includes(action)) {
         const type = button.dataset.task;
         if (action === 'verify') verifyTask(chapters[currentChapterId - 1], type);
